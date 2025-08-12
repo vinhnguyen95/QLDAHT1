@@ -1,0 +1,113 @@
+﻿@model IEnumerable<CMS.Models.CheckListProject>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/Home/Index">Trang chủ</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                @* <li> *@
+                @*     <i class="fa fa-book"></i> *@
+                @*     <a href="~/Project/Index/@project.FeatureId">Dự án @project.ProjectName</a> *@
+                @*     <i class="fa fa-angle-right"></i> *@
+                @* </li> *@
+                @* <li> *@
+                @*     <i class="fa fa-book"></i> *@
+                @*     <a href="~/Project/Detail/@project.ProjectId">@detailProject.DetailProjectName</a> *@
+                @*     <i class="fa fa-angle-right"></i> *@
+                @* </li> *@
+            </ul>
+        </div>
+    </div>
+</div>
+
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListProjectName)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.TimeCreated)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.UpdatedByUser)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListProjectUrl)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SubDetailProjectId)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListCode)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListLevel)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListSigner)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListDocType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListType)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.CheckListNote)
+        </th>
+        <th></th>
+    </tr>
+
+@foreach (var item in Model) {
+    <tr>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListProjectName)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.TimeCreated)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.UpdatedByUser)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListProjectUrl)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.SubDetailProjectId)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListCode)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListLevel)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListSigner)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListDocType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListType)
+        </td>
+        <td>
+            @Html.DisplayFor(modelItem => item.CheckListNote)
+        </td>
+        <td>
+            @Html.ActionLink("Edit", "EditCheckList", new { id=item.CheckListProjectId }) 
+            @* @Html.ActionLink("Details", "Details", new { id=item.CheckListProjectId }) | *@
+            @* @Html.ActionLink("Delete", "Delete", new { id=item.CheckListProjectId }) *@
+        </td>
+    </tr>
+}
+
+</table>

@@ -1,0 +1,107 @@
+﻿@model CMS.Models.CheckListProject
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>CheckListProject</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListProjectName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListProjectName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.TimeCreated)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.TimeCreated)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.UpdatedByUser)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.UpdatedByUser)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListProjectUrl)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListProjectUrl)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.SubDetailProjectId)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SubDetailProjectId)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListCode)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListCode)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListLevel)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListLevel)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListSigner)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListSigner)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListDocType)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListDocType)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListType)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListType)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CheckListNote)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CheckListNote)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.CheckListProjectId }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

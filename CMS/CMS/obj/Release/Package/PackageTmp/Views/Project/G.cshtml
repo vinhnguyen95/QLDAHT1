@@ -1,0 +1,141 @@
+﻿@using CMS.Models.View.Projects
+@model IEnumerable<CMS.Models.CheckListProject>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var project = (ProjectViewModel)ViewBag.ProjectInfo;
+    
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/Home/Index">Trang chủ</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <i class="fa fa-folder"></i>
+                    <a href="~/Project/Index/@project.FeatureId">Dự án @project.FeatureName</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <i class="fa fa-folder-open"></i>
+                    <a href="~/Project/Detail/@project.ProjectId">@project.ProjectName</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <i class="fa fa-book"></i>
+                    <span href="javascript:;">@project.DetailProjectName</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <!-- BEGIN PORTLET-->
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="icon-list font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">@project.SubDetailProjectName </span>
+                </div>
+                @* <div class="tools"> *@
+                @*     <a href="" class="collapse" data-original-title="" title=""></a> *@
+                @*     <a href="" class="fullscreen" data-original-title="" title=""></a> *@
+                @* </div> *@
+                <div class="actions">
+                    <a href="~/Project/CreateG/@project.DetailProjectId" class="btn btn-circle green">
+                        <i class="fa fa-plus"></i> Thêm mới
+                    </a>
+                    <a class="btn btn-circle btn-icon-only btn-default fullscreen" href="javascript:;" data-original-title="" title="">
+                    </a>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <table class="table table-striped table-bordered table-hover" id="tbl-common">
+                    <thead>
+                    <tr>
+                        
+                        <th>STT</th>
+                        <th>
+                            Tên hồ sơ
+                        </th>
+                        <th>
+                            Tên nhà thầu
+                        </th>
+                        <th>
+                            Loại hồ sơ
+                        </th>
+                        <th>
+                            Ghi chú
+                        </th>
+                        <th></th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                   
+                    @for (int i = 0; i < Model.Count(); i++)
+                    {
+                        var item = Model.ToList()[i];
+                        <tr>
+                            <td>@Html.DisplayFor(modelItem => item.CheckListCode)</td>
+                            <td>
+                                @if (string.IsNullOrEmpty(item.CheckListProjectUrl))
+                                {
+                                    @Html.DisplayFor(modelItem => item.CheckListProjectName)
+                                }
+                                else
+                                {
+                                    <a href="@item.CheckListProjectUrl" target="_blank"> @item.CheckListProjectName</a>
+                                }
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CheckListSigner)
+                            </td>
+                            <td>
+                                @(item.CheckListType == 1 ? "Bản gốc" : (item.CheckListType == 2 ? "Bản sao chụp" : "Cả bản gốc & bản sao chụp"))
+                            </td>
+                            <td>
+                                @Html.DisplayFor(modelItem => item.CheckListNote)
+                            </td>
+                            <td>
+                            @* @Html.ActionLink("Edit", "EditCheckList", new { id = item.CheckListProjectId }) *@
+                            @if (!string.IsNullOrEmpty(item.CheckListProjectUrl))
+                            {
+@*                                 @Html.ActionLink("Download", "DownloadFile", new { filePath = item.CheckListProjectUrl }) *@
+                                <a href="~/Project/DownloadFile?filePath=@item.CheckListProjectUrl" class="btn btn-xs yellow">
+                                    <i class="fa fa-download"></i> Download
+                                </a>
+                            }
+                            @if (string.IsNullOrEmpty(project.UpdatedByUser) || User.IsInRole("Administrators"))
+                            {
+                                <a href="/Project/EditG/@item.CheckListProjectId" class="btn btn-xs green action-admin">
+                                    <i class="fa fa-edit"></i> Sửa
+                                </a>
+                                <a href="/Project/DeleteGConfirmed/@item.CheckListProjectId" onclick="return confirm('Bạn có muốn xóa bản ghi này?')" class="btn btn-xs red action-admin">
+                                    <i class="fa fa-times"></i> Xóa
+                                </a>
+
+                @* @Html.ActionLink("Edit", "EditDetail", new {id = @item.DetailProjectId}) *@
+            
+                            }
+                            else
+                            {
+                                <label class="label label-success">Đã hoàn thành</label>
+                            }
+                            
+                        </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

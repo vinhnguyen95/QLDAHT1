@@ -1,0 +1,84 @@
+﻿@model CMS.Models.View.Roles.RolesViewModel
+
+
+@{
+    ViewBag.Title = "Sửa nhóm NSD";
+    Layout = "~/Areas/Admin/Views/Shared/_Layout.cshtml";
+}
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="page-title caption-subject font-red-sunglo bold uppercase">
+                    Chỉnh sửa <small>nhóm người dùng</small>
+
+                </h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="page-bar">
+                    <ul class="page-breadcrumb">
+                        <li>
+                            <i class="fa fa-home"></i>
+                            <a href="~/Admin/Home/Index">Trang chủ</a>
+                            <i class="fa fa-angle-right"></i>
+                        </li>
+                        <li>
+                            <a href="~/Admin/AspNetRoles/Index">Nhóm người dùng</a>
+                            <i class="fa fa-angle-right"></i>
+                        </li>
+                        <li>
+                            <span href="javascript:;">Chỉnh sửa nhóm người dùng</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="portlet light bordered">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <i class="fa fa-edit font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">Chỉnh sửa nhóm người dùng</span>
+                        </div>
+                        <div class="tools">
+                            <a href="" class="collapse" data-original-title="" title=""></a>
+                        </div>
+                    </div>
+                    @using (Html.BeginForm("Edit", "AspNetRoles", FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+                    {@Html.AntiForgeryToken()
+                    @Html.ValidationSummary("", new { @class = "text-danger" })
+                    <div class="form-body">
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">@Resources.RolesAuthorization.RoleID</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.RoleId, new { htmlAttributes = new { @class = "form-control", @readonly = "readonly" } })
+                                @Html.ValidationMessageFor(model => model.RoleId, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="control-label col-md-3">Tên nhóm NSD</label>
+                            <div class="col-md-9">
+                                @Html.EditorFor(model => model.RoleName, new { htmlAttributes = new { @class = "form-control" } })
+                                @Html.ValidationMessageFor(model => model.RoleName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <div class="col-md-offset-3 col-md-9">
+                                <input type="submit" value="Lưu" class="btn green" />
+                                <a href="/Admin/AspNetRoles/Index" class="btn default "> Hủy bỏ</a>
+                            </div>
+                        </div>
+                    </div>
+                }
+                </div>
+            </div>
+        </div>
+
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+

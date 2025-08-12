@@ -1,0 +1,82 @@
+﻿@model List<CMS.Models.Proc_Get_GroupProject_Result>
+@{
+    ViewBag.Title = "Trang chủ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h3 class="page-title caption-subject font-red-sunglo bold uppercase text-center">
+            HỆ THỐNG QUẢN LÝ HỒ SƠ, TÀI LIỆU BAN QLDAHT I
+
+        </h3>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    @* <i class="fa fa-home"></i> *@
+                    @* <a href="/">Trang chủ</a> *@
+                    @* <i class="fa fa-angle-right"></i> *@
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+    </div>
+    <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+        <div class="dashboard-stat blue-madison  text-center">
+            <div class="visual">
+                <i class="fa fa-folder-open"></i>
+            </div>
+            <div class="details">
+                <div class="number">
+                    Tổng số dự án
+                </div>
+                <div class="desc">
+                    @Model.Sum(x => x.Total) dự án
+                </div>
+            </div>
+            <a class="more" href="javascript:;">
+                Tất cả <i class="m-icon-swapright m-icon-white"></i>
+            </a>
+        </div>
+    </div>
+    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12">
+    </div>
+    
+</div>
+<div class="row">
+     @foreach (var item in Model)
+     {
+         <div class="col-lg-3 col-md-3 col-sm-6 col-xs-12">
+             <div class="dashboard-stat blue-madison  text-center">
+                 <div class="visual">
+                     <i class="fa fa-folder-open"></i>
+                 </div>
+                 <div class="details">
+                     <div class="number">
+                         @item.Name
+                     </div>
+                     <div class="desc">
+                         @item.Total dự án
+                     </div>
+                 </div>
+                 <a class="more" href="~/Project/Index/@item.FeatureId">
+                     Xem thêm <i class="m-icon-swapright m-icon-white"></i>
+                 </a>
+             </div>
+         </div>
+     }
+</div>
+
+
+@section scripts
+{
+    <script src="~/Scripts/Admin/home.js"></script>
+}
+

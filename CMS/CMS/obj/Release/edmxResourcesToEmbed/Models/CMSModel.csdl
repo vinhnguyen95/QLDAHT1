@@ -1,0 +1,388 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="CMSModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityType Name="C__MigrationHistory">
+    <Key>
+      <PropertyRef Name="MigrationId" />
+      <PropertyRef Name="ContextKey" />
+    </Key>
+    <Property Name="MigrationId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ContextKey" Type="String" MaxLength="300" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Model" Type="Binary" MaxLength="Max" FixedLength="false" Nullable="false" />
+    <Property Name="ProductVersion" Type="String" MaxLength="32" FixedLength="false" Unicode="true" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetRole">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="256" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Permissions" Relationship="Self.RefAspNetRoles56" FromRole="AspNetRoles" ToRole="Permission" />
+    <NavigationProperty Name="AspNetUsers" Relationship="Self.AspNetUserRoles" FromRole="AspNetRoles" ToRole="AspNetUsers" />
+  </EntityType>
+  <EntityType Name="AspNetUserClaim">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ClaimType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="ClaimValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AspNetUser" Relationship="Self.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUserClaims" ToRole="AspNetUsers" />
+  </EntityType>
+  <EntityType Name="AspNetUserLogin">
+    <Key>
+      <PropertyRef Name="LoginProvider" />
+      <PropertyRef Name="ProviderKey" />
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="LoginProvider" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="ProviderKey" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="AspNetUser" Relationship="Self.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUserLogins" ToRole="AspNetUsers" />
+  </EntityType>
+  <EntityType Name="AspNetUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+    <Property Name="EmailConfirmed" Type="Boolean" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="SecurityStamp" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumberConfirmed" Type="Boolean" Nullable="false" />
+    <Property Name="TwoFactorEnabled" Type="Boolean" Nullable="false" />
+    <Property Name="LockoutEndDateUtc" Type="DateTime" Precision="3" />
+    <Property Name="LockoutEnabled" Type="Boolean" Nullable="false" />
+    <Property Name="AccessFailedCount" Type="Int32" Nullable="false" />
+    <Property Name="UserName" Type="String" MaxLength="256" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Status" Type="Byte" />
+    <Property Name="OrganizationId" Type="Int32" />
+    <Property Name="ChangePassFirstTime" Type="Int32" Nullable="false" />
+    <Property Name="FullName" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AspNetUserClaims" Relationship="Self.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUsers" ToRole="AspNetUserClaims" />
+    <NavigationProperty Name="AspNetUserLogins" Relationship="Self.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUsers" ToRole="AspNetUserLogins" />
+    <NavigationProperty Name="AspNetRoles" Relationship="Self.AspNetUserRoles" FromRole="AspNetUsers" ToRole="AspNetRoles" />
+  </EntityType>
+  <EntityType Name="Feature">
+    <Key>
+      <PropertyRef Name="FeatureId" />
+    </Key>
+    <Property Name="FeatureId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ModuleId" Type="Int64" Nullable="false" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="AccessPath" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Permissions" Relationship="Self.RefFeature19" FromRole="Feature" ToRole="Permission" />
+    <NavigationProperty Name="Module" Relationship="Self.RefModule12" FromRole="Feature" ToRole="Module" />
+  </EntityType>
+  <EntityType Name="Module">
+    <Key>
+      <PropertyRef Name="ModuleId" />
+    </Key>
+    <Property Name="ModuleId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="Features" Relationship="Self.RefModule12" FromRole="Module" ToRole="Feature" />
+  </EntityType>
+  <EntityType Name="Permission">
+    <Key>
+      <PropertyRef Name="FeatureId" />
+      <PropertyRef Name="Role_Id" />
+    </Key>
+    <Property Name="FeatureId" Type="Int64" Nullable="false" />
+    <Property Name="Status" Type="Boolean" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" MaxLength="8" FixedLength="true" Nullable="false" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+    <Property Name="Role_Id" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+    <NavigationProperty Name="AspNetRole" Relationship="Self.RefAspNetRoles56" FromRole="Permission" ToRole="AspNetRoles" />
+    <NavigationProperty Name="Feature" Relationship="Self.RefFeature19" FromRole="Permission" ToRole="Feature" />
+  </EntityType>
+  <Association Name="RefAspNetRoles56">
+    <End Role="AspNetRoles" Type="Self.AspNetRole" Multiplicity="1" />
+    <End Role="Permission" Type="Self.Permission" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetRoles">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Permission">
+        <PropertyRef Name="Role_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+    <End Role="AspNetUsers" Type="Self.AspNetUser" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AspNetUserClaims" Type="Self.AspNetUserClaim" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserClaims">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+    <End Role="AspNetUsers" Type="Self.AspNetUser" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AspNetUserLogins" Type="Self.AspNetUserLogin" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserLogins">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefFeature19">
+    <End Role="Feature" Type="Self.Feature" Multiplicity="1" />
+    <End Role="Permission" Type="Self.Permission" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Feature">
+        <PropertyRef Name="FeatureId" />
+      </Principal>
+      <Dependent Role="Permission">
+        <PropertyRef Name="FeatureId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefModule12">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="Feature" Type="Self.Feature" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="ModuleId" />
+      </Principal>
+      <Dependent Role="Feature">
+        <PropertyRef Name="ModuleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="AspNetUserRoles">
+    <End Role="AspNetRoles" Type="Self.AspNetRole" Multiplicity="*" />
+    <End Role="AspNetUsers" Type="Self.AspNetUser" Multiplicity="*" />
+  </Association>
+  <EntityContainer Name="CMSEntities" annotation:LazyLoadingEnabled="true">
+    <EntitySet Name="C__MigrationHistory" EntityType="Self.C__MigrationHistory" />
+    <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRole" />
+    <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaim" />
+    <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogin" />
+    <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUser" />
+    <EntitySet Name="Features" EntityType="Self.Feature" />
+    <EntitySet Name="Modules" EntityType="Self.Module" />
+    <EntitySet Name="Permissions" EntityType="Self.Permission" />
+    <AssociationSet Name="RefAspNetRoles56" Association="Self.RefAspNetRoles56">
+      <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+      <End Role="Permission" EntitySet="Permissions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserClaims" EntitySet="AspNetUserClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserLogins" EntitySet="AspNetUserLogins" />
+    </AssociationSet>
+    <AssociationSet Name="RefFeature19" Association="Self.RefFeature19">
+      <End Role="Feature" EntitySet="Features" />
+      <End Role="Permission" EntitySet="Permissions" />
+    </AssociationSet>
+    <AssociationSet Name="RefModule12" Association="Self.RefModule12">
+      <End Role="Module" EntitySet="Modules" />
+      <End Role="Feature" EntitySet="Features" />
+    </AssociationSet>
+    <AssociationSet Name="AspNetUserRoles" Association="Self.AspNetUserRoles">
+      <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+      <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+    </AssociationSet>
+    <FunctionImport Name="Proc_Get_PermissionByUserId" ReturnType="Collection(CMSModel.Proc_Get_PermissionByUserId_Result)">
+      <Parameter Name="UserId" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="Contents" EntityType="CMSModel.Content" />
+    <EntitySet Name="Projects" EntityType="CMSModel.Project" />
+    <EntitySet Name="PermissionProjects" EntityType="CMSModel.PermissionProject" />
+    <FunctionImport Name="Proc_Get_Project" ReturnType="Collection(CMSModel.Proc_Get_Project_Result)">
+      <Parameter Name="UserId" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="Proc_Get_GroupProject" ReturnType="Collection(CMSModel.Proc_Get_GroupProject_Result)">
+      <Parameter Name="UserId" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="DetailProjects" EntityType="CMSModel.DetailProject" />
+    <EntitySet Name="CheckListDocTypes" EntityType="CMSModel.CheckListDocType" />
+    <EntitySet Name="CheckListProjects" EntityType="CMSModel.CheckListProject" />
+    <EntitySet Name="CheckListTypes" EntityType="CMSModel.CheckListType" />
+    <EntitySet Name="SubDetailProjects" EntityType="CMSModel.SubDetailProject" />
+    <FunctionImport Name="Proc_GetList_DetailProject" ReturnType="Collection(CMSModel.Proc_GetList_DetailProject_Result)">
+      <Parameter Name="ProjectId" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <FunctionImport Name="Proc_GetList_SubDetailProject" ReturnType="Collection(CMSModel.Proc_GetList_SubDetailProject_Result)">
+      <Parameter Name="DetailProjectId" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <EntitySet Name="Docs" EntityType="CMSModel.Doc" />
+    <EntitySet Name="Profiles" EntityType="CMSModel.Profile" />
+  </EntityContainer>
+  <ComplexType Name="Proc_Get_PermissionByUserId_Result">
+    <Property Type="Int64" Name="FeatureId" Nullable="false" />
+    <Property Type="Int64" Name="ModuleId" Nullable="false" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="Description" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="AccessPath" Nullable="false" MaxLength="255" />
+    <Property Type="DateTime" Name="TimeCreated" Nullable="false" Precision="23" />
+    <Property Type="Binary" Name="TimeUpdated" Nullable="false" MaxLength="8" />
+    <Property Type="String" Name="UpdatedByUser" Nullable="false" MaxLength="150" />
+  </ComplexType>
+  <EntityType Name="Content">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ParentId" Type="Int32" />
+    <Property Name="Code" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DisplayOrder" Type="Int32" />
+    <Property Name="FileUpload" Type="String" MaxLength="512" FixedLength="false" Unicode="true" />
+    <Property Name="Lang" Type="String" MaxLength="5" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Project">
+    <Key>
+      <PropertyRef Name="ProjectId" />
+    </Key>
+    <Property Name="ProjectName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="ProjectId" Type="Int64" Nullable="false" />
+    <Property Name="FeatureId" Type="Int64" />
+    <Property Name="ProjectCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="PermissionProject">
+    <Key>
+      <PropertyRef Name="PermissionProjectId" />
+    </Key>
+    <Property Name="PermissionProjectId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProjectId" Type="Int64" />
+    <Property Name="UserId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="RoleId" Type="String" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <ComplexType Name="Proc_Get_Project_Result">
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="150" />
+    <Property Type="Int64" Name="FeatureId" Nullable="false" />
+    <Property Type="Int32" Name="tong" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="Proc_Get_GroupProject_Result">
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="150" />
+    <Property Type="Int64" Name="FeatureId" Nullable="false" />
+    <Property Type="Int32" Name="Total" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="DetailProject">
+    <Key>
+      <PropertyRef Name="DetailProjectId" />
+    </Key>
+    <Property Name="DetailProjectId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DetailProjectName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="DetailProjectUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="ProjectId" Type="Int64" />
+  </EntityType>
+  <EntityType Name="CheckListDocType">
+    <Key>
+      <PropertyRef Name="CheckListDocTypeId" />
+    </Key>
+    <Property Name="CheckListDocTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CheckListDocName" Type="String" MaxLength="150" FixedLength="true" Unicode="true" />
+  </EntityType>
+  <EntityType Name="CheckListProject">
+    <Key>
+      <PropertyRef Name="CheckListProjectId" />
+    </Key>
+    <Property Name="CheckListProjectId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CheckListProjectName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="CheckListProjectUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="SubDetailProjectId" Type="Int64" />
+    <Property Name="CheckListCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="CheckListLevel" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="CheckListSigner" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="CheckListDocType" Type="Int32" />
+    <Property Name="CheckListType" Type="Int32" />
+    <Property Name="CheckListNote" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="CheckListType">
+    <Key>
+      <PropertyRef Name="CheckListTypeId" />
+    </Key>
+    <Property Name="CheckListTypeId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CheckListName" Type="String" MaxLength="150" FixedLength="true" Unicode="true" />
+  </EntityType>
+  <EntityType Name="SubDetailProject">
+    <Key>
+      <PropertyRef Name="SubDetailProjectId" />
+    </Key>
+    <Property Name="SubDetailProjectId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="SubDetailProjectName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="SubDetailProjectUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DetailProjectId" Type="Int64" />
+  </EntityType>
+  <ComplexType Name="Proc_GetList_DetailProject_Result">
+    <Property Type="Int64" Name="DetailProjectId" Nullable="false" />
+    <Property Type="String" Name="DetailProjectName" Nullable="true" />
+    <Property Type="DateTime" Name="TimeCreated" Nullable="true" Precision="23" />
+    <Property Type="String" Name="UpdatedByUser" Nullable="true" MaxLength="150" />
+    <Property Type="String" Name="DetailProjectUrl" Nullable="true" />
+    <Property Type="Int64" Name="ProjectId" Nullable="true" />
+    <Property Type="Int32" Name="sumchecklist" Nullable="false" />
+    <Property Type="Int32" Name="sumfile" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="Proc_GetList_SubDetailProject_Result">
+    <Property Type="Int64" Name="SubDetailProjectId" Nullable="false" />
+    <Property Type="String" Name="SubDetailProjectName" Nullable="true" />
+    <Property Type="DateTime" Name="TimeCreated" Nullable="true" Precision="23" />
+    <Property Type="String" Name="UpdatedByUser" Nullable="true" MaxLength="150" />
+    <Property Type="String" Name="SubDetailProjectUrl" Nullable="true" />
+    <Property Type="Int64" Name="DetailProjectId" Nullable="true" />
+    <Property Type="Int32" Name="sumfile" Nullable="true" />
+  </ComplexType>
+  <EntityType Name="Doc">
+    <Key>
+      <PropertyRef Name="DocId" />
+    </Key>
+    <Property Name="DocName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="DocId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FeatureId" Type="Int64" />
+    <Property Name="DocCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DocParentId" Type="Int64" />
+    <Property Name="DocUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Profile">
+    <Key>
+      <PropertyRef Name="ProfileId" />
+    </Key>
+    <Property Name="ProfileName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Precision="3" />
+    <Property Name="UpdatedByUser" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="ProfileId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="FeatureId" Type="Int64" />
+    <Property Name="ProfileCode" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="ProfileParentId" Type="Int64" />
+    <Property Name="ProfileUrl" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+  </EntityType>
+</Schema>

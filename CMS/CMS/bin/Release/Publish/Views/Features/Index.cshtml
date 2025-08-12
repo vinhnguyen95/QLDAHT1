@@ -1,0 +1,101 @@
+﻿
+@model IEnumerable<CMS.Models.AspNetRole>
+
+
+@{
+    ViewBag.Title = "Phân quyền theo nhóm NSD";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section PagePluginStyle
+{
+    <link rel="stylesheet" type="text/css" href="~/assets/admin/global/plugins/jstree/dist/themes/default/style.min.css"/>
+    <link rel="stylesheet" type="text/css" href="~/assets/admin/global/plugins/bootstrap-select/bootstrap-select.min.css"/>
+}
+
+@section Scripts
+{
+    <script type="text/javascript" src="~/assets/admin/global/plugins/bootstrap-select/bootstrap-select.min.js"></script>
+    <script type="text/javascript" src="~/assets/admin/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js"></script>
+    <script type="text/javascript" src="~/assets/admin/global/plugins/jstree/dist/jstree.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/Authentication/permission.js"></script>
+
+    <script type="text/javascript">
+        UITree.init();
+        $('#tree_1').on('select_node.jstree',
+            function(e, data) {
+                var link = $('#' + data.selected).find('a');
+                if (link.attr("href") != "#" && link.attr("href") != "javascript:;" && link.attr("href") != "") {
+                    if (link.attr("target") == "_blank") {
+                        link.attr("href").target = "_blank";
+                    }
+                    document.location.href = link.attr("href");
+                    return false;
+                }
+            });
+    </script>
+}
+
+        <div class="row">
+            <div class="col-md-12">
+                <h3 class="page-title caption-subject font-red-sunglo bold uppercase">
+                    Phân quyền <small>nhóm người dùng</small>
+
+                </h3>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="page-bar">
+                    <ul class="page-breadcrumb">
+                        <li>
+                            <i class="fa fa-home"></i>
+                            <a href="~/Home/Index">Trang chủ</a>
+                            <i class="fa fa-angle-right"></i>
+                        </li>
+                        <li>
+                            <span href="javascript:;">Phân quyền theo nhóm người dùng</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                <div class="portlet light bordered">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <i class="icon-list font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">Tham số tìm kiếm</span>
+                        </div>
+                        <div class="tools">
+                            <a href="" class="collapse"></a>
+                        </div>
+                    </div>
+                    <div class="portlet-body">
+
+                        <div id="tree_1" class="">
+                            <ul>
+                                <li>
+                                    Nhóm NSD
+                                    <ul>
+                                        @foreach (var role in Model)
+                                        {
+                                            <li id="@role.Id">
+                                                @Html.ActionLink(
+                                                    role.Name,
+                                                    "Edit",
+                                                    "Features",
+                                                    new {id = role.Id},
+                                                    null)
+                                            </li>
+                                        }
+                                    </ul>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>

@@ -1,0 +1,380 @@
+E:\Projects\CMS\CMS\bin\roslyn\csc.exe
+E:\Projects\CMS\CMS\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\Projects\CMS\CMS\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\Projects\CMS\CMS\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\Projects\CMS\CMS\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\Projects\CMS\CMS\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\Projects\CMS\CMS\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\Projects\CMS\CMS\bin\roslyn\System.Collections.Immutable.dll
+E:\Projects\CMS\CMS\bin\roslyn\System.Reflection.Metadata.dll
+E:\Projects\CMS\CMS\bin\roslyn\vbc.exe
+E:\Projects\CMS\CMS\bin\roslyn\VBCSCompiler.exe
+E:\Projects\CMS\CMS\bin\roslyn\VBCSCompiler.exe.config
+E:\Projects\CMS\CMS\bin\CMS.dll.config
+E:\Projects\CMS\CMS\bin\CMS.dll
+E:\Projects\CMS\CMS\bin\CMS.pdb
+E:\Projects\CMS\CMS\bin\Antlr3.Runtime.dll
+E:\Projects\CMS\CMS\bin\Aspose.Cells.dll
+E:\Projects\CMS\CMS\bin\Aspose.Words.dll
+E:\Projects\CMS\CMS\bin\EntityFramework.dll
+E:\Projects\CMS\CMS\bin\EntityFramework.SqlServer.dll
+E:\Projects\CMS\CMS\bin\EPPlus.DataExtractor.dll
+E:\Projects\CMS\CMS\bin\EPPlus.dll
+E:\Projects\CMS\CMS\bin\log4net.dll
+E:\Projects\CMS\CMS\bin\Microsoft.AspNet.Identity.Core.dll
+E:\Projects\CMS\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+E:\Projects\CMS\CMS\bin\Microsoft.AspNet.Identity.Owin.dll
+E:\Projects\CMS\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Host.SystemWeb.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Cookies.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Facebook.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Google.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.OAuth.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Twitter.dll
+E:\Projects\CMS\CMS\bin\Microsoft.Web.Infrastructure.dll
+E:\Projects\CMS\CMS\bin\Newtonsoft.Json.dll
+E:\Projects\CMS\CMS\bin\Owin.dll
+E:\Projects\CMS\CMS\bin\System.Net.Http.Formatting.dll
+E:\Projects\CMS\CMS\bin\System.Web.Helpers.dll
+E:\Projects\CMS\CMS\bin\System.Web.Http.dll
+E:\Projects\CMS\CMS\bin\System.Web.Http.WebHost.dll
+E:\Projects\CMS\CMS\bin\System.Web.Mvc.dll
+E:\Projects\CMS\CMS\bin\System.Web.Optimization.dll
+E:\Projects\CMS\CMS\bin\System.Web.Razor.dll
+E:\Projects\CMS\CMS\bin\System.Web.WebPages.Deployment.dll
+E:\Projects\CMS\CMS\bin\System.Web.WebPages.dll
+E:\Projects\CMS\CMS\bin\System.Web.WebPages.Razor.dll
+E:\Projects\CMS\CMS\bin\WebGrease.dll
+E:\Projects\CMS\CMS\bin\Z.EntityFramework.Plus.EF6.dll
+E:\Projects\CMS\CMS\bin\EntityFramework.xml
+E:\Projects\CMS\CMS\bin\EntityFramework.SqlServer.xml
+E:\Projects\CMS\CMS\bin\EPPlus.xml
+E:\Projects\CMS\CMS\bin\log4net.xml
+E:\Projects\CMS\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+E:\Projects\CMS\CMS\bin\System.Net.Http.Formatting.xml
+E:\Projects\CMS\CMS\bin\System.Web.Http.xml
+E:\Projects\CMS\CMS\bin\System.Web.Http.WebHost.xml
+E:\Projects\CMS\CMS\bin\System.Web.Helpers.xml
+E:\Projects\CMS\CMS\bin\System.Web.Mvc.xml
+E:\Projects\CMS\CMS\bin\System.Web.Optimization.xml
+E:\Projects\CMS\CMS\bin\System.Web.Razor.xml
+E:\Projects\CMS\CMS\bin\System.Web.WebPages.xml
+E:\Projects\CMS\CMS\bin\System.Web.WebPages.Deployment.xml
+E:\Projects\CMS\CMS\bin\System.Web.WebPages.Razor.xml
+E:\Projects\CMS\CMS\bin\Antlr3.Runtime.pdb
+E:\Projects\CMS\CMS\bin\Z.EntityFramework.Plus.EF6.xml
+E:\Projects\CMS\CMS\bin\Newtonsoft.Json.xml
+E:\Projects\CMS\CMS\bin\Microsoft.AspNet.Identity.Core.xml
+E:\Projects\CMS\CMS\bin\Microsoft.AspNet.Identity.Owin.xml
+E:\Projects\CMS\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Host.SystemWeb.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Facebook.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Cookies.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.OAuth.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Google.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.Twitter.xml
+E:\Projects\CMS\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+E:\Projects\CMS\CMS\obj\Release\CMS.csprojAssemblyReference.cache
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Contract.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Appendix.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Common.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Payment.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.PaymentInfo.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Publication.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Reports.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.RolesAuthorization.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.Resources.Product.resources
+E:\Projects\CMS\CMS\obj\Release\CMS.csproj.GenerateResource.cache
+E:\Projects\CMS\CMS\obj\Release\CMS.csproj.CoreCompileInputs.cache
+E:\Projects\CMS\CMS\obj\Release\CMS.csproj.CopyComplete
+E:\Projects\CMS\CMS\obj\Release\CMS.dll
+E:\Projects\CMS\CMS\obj\Release\CMS.pdb
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\csc.exe
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\System.Collections.Immutable.dll
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\System.Reflection.Metadata.dll
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\vbc.exe
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\VBCSCompiler.exe
+E:\Projects\CMS-Ver2\CMS\bin\roslyn\VBCSCompiler.exe.config
+E:\Projects\CMS-Ver2\CMS\bin\CMS.dll.config
+E:\Projects\CMS-Ver2\CMS\bin\CMS.dll
+E:\Projects\CMS-Ver2\CMS\bin\CMS.pdb
+E:\Projects\CMS-Ver2\CMS\bin\Antlr3.Runtime.dll
+E:\Projects\CMS-Ver2\CMS\bin\Aspose.Cells.dll
+E:\Projects\CMS-Ver2\CMS\bin\Aspose.Words.dll
+E:\Projects\CMS-Ver2\CMS\bin\EntityFramework.dll
+E:\Projects\CMS-Ver2\CMS\bin\EntityFramework.SqlServer.dll
+E:\Projects\CMS-Ver2\CMS\bin\EPPlus.DataExtractor.dll
+E:\Projects\CMS-Ver2\CMS\bin\EPPlus.dll
+E:\Projects\CMS-Ver2\CMS\bin\log4net.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Core.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Owin.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Host.SystemWeb.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Cookies.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Facebook.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Google.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.OAuth.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Twitter.dll
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Web.Infrastructure.dll
+E:\Projects\CMS-Ver2\CMS\bin\Newtonsoft.Json.dll
+E:\Projects\CMS-Ver2\CMS\bin\Owin.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Net.Http.Formatting.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Helpers.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Http.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Http.WebHost.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Mvc.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Optimization.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Razor.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.WebPages.Deployment.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.WebPages.dll
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.WebPages.Razor.dll
+E:\Projects\CMS-Ver2\CMS\bin\WebGrease.dll
+E:\Projects\CMS-Ver2\CMS\bin\Z.EntityFramework.Plus.EF6.dll
+E:\Projects\CMS-Ver2\CMS\bin\EntityFramework.xml
+E:\Projects\CMS-Ver2\CMS\bin\EntityFramework.SqlServer.xml
+E:\Projects\CMS-Ver2\CMS\bin\EPPlus.xml
+E:\Projects\CMS-Ver2\CMS\bin\log4net.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Net.Http.Formatting.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Http.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Http.WebHost.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Helpers.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Mvc.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Optimization.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.Razor.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.WebPages.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.WebPages.Deployment.xml
+E:\Projects\CMS-Ver2\CMS\bin\System.Web.WebPages.Razor.xml
+E:\Projects\CMS-Ver2\CMS\bin\Antlr3.Runtime.pdb
+E:\Projects\CMS-Ver2\CMS\bin\Z.EntityFramework.Plus.EF6.xml
+E:\Projects\CMS-Ver2\CMS\bin\Newtonsoft.Json.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Core.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Owin.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Host.SystemWeb.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Facebook.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Cookies.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.OAuth.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Google.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Twitter.xml
+E:\Projects\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.csprojAssemblyReference.cache
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Appendix.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Common.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Contract.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Payment.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.PaymentInfo.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Product.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Publication.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.Reports.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.Resources.RolesAuthorization.resources
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.csproj.GenerateResource.cache
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.csproj.CoreCompileInputs.cache
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.csproj.CopyComplete
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.dll
+E:\Projects\CMS-Ver2\CMS\obj\Release\CMS.pdb
+E:\CMS-Ver2\CMS\bin\roslyn\csc.exe
+E:\CMS-Ver2\CMS\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+E:\CMS-Ver2\CMS\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+E:\CMS-Ver2\CMS\bin\roslyn\Microsoft.CodeAnalysis.dll
+E:\CMS-Ver2\CMS\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+E:\CMS-Ver2\CMS\bin\roslyn\Microsoft.CSharp.Core.targets
+E:\CMS-Ver2\CMS\bin\roslyn\Microsoft.VisualBasic.Core.targets
+E:\CMS-Ver2\CMS\bin\roslyn\System.Collections.Immutable.dll
+E:\CMS-Ver2\CMS\bin\roslyn\System.Reflection.Metadata.dll
+E:\CMS-Ver2\CMS\bin\roslyn\vbc.exe
+E:\CMS-Ver2\CMS\bin\roslyn\VBCSCompiler.exe
+E:\CMS-Ver2\CMS\bin\roslyn\VBCSCompiler.exe.config
+E:\CMS-Ver2\CMS\bin\CMS.dll.config
+E:\CMS-Ver2\CMS\bin\CMS.dll
+E:\CMS-Ver2\CMS\bin\CMS.pdb
+E:\CMS-Ver2\CMS\bin\Antlr3.Runtime.dll
+E:\CMS-Ver2\CMS\bin\Aspose.Cells.dll
+E:\CMS-Ver2\CMS\bin\Aspose.Words.dll
+E:\CMS-Ver2\CMS\bin\EntityFramework.dll
+E:\CMS-Ver2\CMS\bin\EntityFramework.SqlServer.dll
+E:\CMS-Ver2\CMS\bin\EPPlus.DataExtractor.dll
+E:\CMS-Ver2\CMS\bin\EPPlus.dll
+E:\CMS-Ver2\CMS\bin\log4net.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Core.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Owin.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Host.SystemWeb.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Cookies.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Facebook.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Google.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.OAuth.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Twitter.dll
+E:\CMS-Ver2\CMS\bin\Microsoft.Web.Infrastructure.dll
+E:\CMS-Ver2\CMS\bin\Newtonsoft.Json.dll
+E:\CMS-Ver2\CMS\bin\Owin.dll
+E:\CMS-Ver2\CMS\bin\System.Net.Http.Formatting.dll
+E:\CMS-Ver2\CMS\bin\System.Web.Helpers.dll
+E:\CMS-Ver2\CMS\bin\System.Web.Http.dll
+E:\CMS-Ver2\CMS\bin\System.Web.Http.WebHost.dll
+E:\CMS-Ver2\CMS\bin\System.Web.Mvc.dll
+E:\CMS-Ver2\CMS\bin\System.Web.Optimization.dll
+E:\CMS-Ver2\CMS\bin\System.Web.Razor.dll
+E:\CMS-Ver2\CMS\bin\System.Web.WebPages.Deployment.dll
+E:\CMS-Ver2\CMS\bin\System.Web.WebPages.dll
+E:\CMS-Ver2\CMS\bin\System.Web.WebPages.Razor.dll
+E:\CMS-Ver2\CMS\bin\WebGrease.dll
+E:\CMS-Ver2\CMS\bin\Z.EntityFramework.Plus.EF6.dll
+E:\CMS-Ver2\CMS\bin\EntityFramework.xml
+E:\CMS-Ver2\CMS\bin\EntityFramework.SqlServer.xml
+E:\CMS-Ver2\CMS\bin\EPPlus.xml
+E:\CMS-Ver2\CMS\bin\log4net.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+E:\CMS-Ver2\CMS\bin\System.Net.Http.Formatting.xml
+E:\CMS-Ver2\CMS\bin\System.Web.Http.xml
+E:\CMS-Ver2\CMS\bin\System.Web.Http.WebHost.xml
+E:\CMS-Ver2\CMS\bin\System.Web.Helpers.xml
+E:\CMS-Ver2\CMS\bin\System.Web.Mvc.xml
+E:\CMS-Ver2\CMS\bin\System.Web.Optimization.xml
+E:\CMS-Ver2\CMS\bin\System.Web.Razor.xml
+E:\CMS-Ver2\CMS\bin\System.Web.WebPages.xml
+E:\CMS-Ver2\CMS\bin\System.Web.WebPages.Deployment.xml
+E:\CMS-Ver2\CMS\bin\System.Web.WebPages.Razor.xml
+E:\CMS-Ver2\CMS\bin\Antlr3.Runtime.pdb
+E:\CMS-Ver2\CMS\bin\Z.EntityFramework.Plus.EF6.xml
+E:\CMS-Ver2\CMS\bin\Newtonsoft.Json.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Core.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.Owin.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Host.SystemWeb.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Facebook.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Cookies.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.OAuth.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Google.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.Twitter.xml
+E:\CMS-Ver2\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+E:\CMS-Ver2\CMS\obj\Release\CMS.csprojAssemblyReference.cache
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Appendix.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Common.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Contract.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Payment.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.PaymentInfo.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Product.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Publication.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.Reports.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.Resources.RolesAuthorization.resources
+E:\CMS-Ver2\CMS\obj\Release\CMS.csproj.GenerateResource.cache
+E:\CMS-Ver2\CMS\obj\Release\CMS.csproj.CoreCompileInputs.cache
+E:\CMS-Ver2\CMS\obj\Release\CMS.csproj.CopyComplete
+E:\CMS-Ver2\CMS\obj\Release\CMS.dll
+E:\CMS-Ver2\CMS\obj\Release\CMS.pdb
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\csc.exe
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\Microsoft.Build.Tasks.CodeAnalysis.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\Microsoft.CodeAnalysis.CSharp.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\Microsoft.CodeAnalysis.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\Microsoft.CodeAnalysis.VisualBasic.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\Microsoft.CSharp.Core.targets
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\Microsoft.VisualBasic.Core.targets
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\System.Collections.Immutable.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\System.Reflection.Metadata.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\vbc.exe
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\VBCSCompiler.exe
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\roslyn\VBCSCompiler.exe.config
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\CMS.dll.config
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\CMS.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\CMS.pdb
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Antlr3.Runtime.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Aspose.Cells.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Aspose.Words.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EntityFramework.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EntityFramework.SqlServer.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EPPlus.DataExtractor.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EPPlus.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\ICSharpCode.SharpZipLib.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\log4net.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.AspNet.Identity.Core.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.AspNet.Identity.Owin.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Host.SystemWeb.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Cookies.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Facebook.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Google.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.OAuth.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Twitter.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Web.Infrastructure.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Newtonsoft.Json.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Owin.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Net.Http.Formatting.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Helpers.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Http.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Http.WebHost.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Mvc.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Optimization.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Razor.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.WebPages.Deployment.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.WebPages.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.WebPages.Razor.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\WebGrease.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Z.EntityFramework.Plus.EF6.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EntityFramework.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EntityFramework.SqlServer.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\EPPlus.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\ICSharpCode.SharpZipLib.pdb
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\ICSharpCode.SharpZipLib.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\log4net.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Net.Http.Formatting.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Http.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Http.WebHost.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Helpers.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Mvc.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Optimization.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.Razor.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.WebPages.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.WebPages.Deployment.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\System.Web.WebPages.Razor.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Antlr3.Runtime.pdb
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Z.EntityFramework.Plus.EF6.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Newtonsoft.Json.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.AspNet.Identity.Core.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.AspNet.Identity.Owin.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.AspNet.Identity.EntityFramework.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Host.SystemWeb.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Facebook.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Cookies.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.OAuth.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Google.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.Twitter.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\bin\Microsoft.Owin.Security.MicrosoftAccount.xml
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.csprojAssemblyReference.cache
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.Resources.Common.resources
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.Resources.RolesAuthorization.resources
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.csproj.GenerateResource.cache
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.csproj.CoreCompileInputs.cache
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.csproj.CopyComplete
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.dll
+D:\WEBSITES\VNPT NET - BQLDA 1\CMS\CMS\obj\Release\CMS.pdb

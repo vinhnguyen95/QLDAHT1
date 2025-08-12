@@ -1,0 +1,884 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PRContractModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="PRContractEntities" annotation:LazyLoadingEnabled="true">
+    <FunctionImport Name="Proc_Get_PermissionByUserId" ReturnType="Collection(PRContractModel.Proc_Get_PermissionByUserId_Result)">
+      <Parameter Name="UserId" Mode="In" Type="String" />
+    </FunctionImport>
+    <EntitySet Name="Appendixes" EntityType="PRContractModel.Appendix" />
+    <EntitySet Name="AspNetRoles" EntityType="PRContractModel.AspNetRole" />
+    <EntitySet Name="AspNetUserClaims" EntityType="PRContractModel.AspNetUserClaim" />
+    <EntitySet Name="AspNetUserLogins" EntityType="PRContractModel.AspNetUserLogin" />
+    <EntitySet Name="AspNetUsers" EntityType="PRContractModel.AspNetUser" />
+    <EntitySet Name="Beneficiers" EntityType="PRContractModel.Beneficier" />
+    <EntitySet Name="Budgets" EntityType="PRContractModel.Budget" />
+    <EntitySet Name="BudgetPlans" EntityType="PRContractModel.BudgetPlan" />
+    <EntitySet Name="Contracts" EntityType="PRContractModel.Contract" />
+    <EntitySet Name="Contractors" EntityType="PRContractModel.Contractor" />
+    <EntitySet Name="ContractTypes" EntityType="PRContractModel.ContractType" />
+    <EntitySet Name="Features" EntityType="PRContractModel.Feature" />
+    <EntitySet Name="Modules" EntityType="PRContractModel.Module" />
+    <EntitySet Name="Owners" EntityType="PRContractModel.Owner" />
+    <EntitySet Name="PaymentDetails" EntityType="PRContractModel.PaymentDetail" />
+    <EntitySet Name="PaymentInfoes" EntityType="PRContractModel.PaymentInfo" />
+    <EntitySet Name="PaymentRequests" EntityType="PRContractModel.PaymentRequest" />
+    <EntitySet Name="Permissions" EntityType="PRContractModel.Permission" />
+    <EntitySet Name="Products" EntityType="PRContractModel.Product" />
+    <EntitySet Name="ProductTypes" EntityType="PRContractModel.ProductType" />
+    <EntitySet Name="Providers" EntityType="PRContractModel.Provider" />
+    <EntitySet Name="Publications" EntityType="PRContractModel.Publication" />
+    <AssociationSet Name="RefAppendix38" Association="PRContractModel.RefAppendix38">
+      <End Role="Appendix" EntitySet="Appendixes" />
+      <End Role="Product" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract39" Association="PRContractModel.RefContract39">
+      <End Role="Contract" EntitySet="Contracts" />
+      <End Role="Appendix" EntitySet="Appendixes" />
+    </AssociationSet>
+    <AssociationSet Name="RefAspNetRoles56" Association="PRContractModel.RefAspNetRoles56">
+      <End Role="AspNetRole" EntitySet="AspNetRoles" />
+      <End Role="Permission" EntitySet="Permissions" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="PRContractModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUser" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserClaim" EntitySet="AspNetUserClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="PRContractModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUser" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserLogin" EntitySet="AspNetUserLogins" />
+    </AssociationSet>
+    <AssociationSet Name="RefBeneficier46" Association="PRContractModel.RefBeneficier46">
+      <End Role="Beneficier" EntitySet="Beneficiers" />
+      <End Role="Publication" EntitySet="Publications" />
+    </AssociationSet>
+    <AssociationSet Name="RefBudget32" Association="PRContractModel.RefBudget32">
+      <End Role="Budget" EntitySet="Budgets" />
+      <End Role="Contract" EntitySet="Contracts" />
+    </AssociationSet>
+    <AssociationSet Name="RefBudget47" Association="PRContractModel.RefBudget47">
+      <End Role="Budget" EntitySet="Budgets" />
+      <End Role="BudgetPlan" EntitySet="BudgetPlans" />
+    </AssociationSet>
+    <AssociationSet Name="RefContractType49" Association="PRContractModel.RefContractType49">
+      <End Role="ContractType" EntitySet="ContractTypes" />
+      <End Role="BudgetPlan" EntitySet="BudgetPlans" />
+    </AssociationSet>
+    <AssociationSet Name="RefProvider48" Association="PRContractModel.RefProvider48">
+      <End Role="Provider" EntitySet="Providers" />
+      <End Role="BudgetPlan" EntitySet="BudgetPlans" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract33" Association="PRContractModel.RefContract33">
+      <End Role="Contract" EntitySet="Contracts" />
+      <End Role="PaymentInfo" EntitySet="PaymentInfoes" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract40" Association="PRContractModel.RefContract40">
+      <End Role="Contract" EntitySet="Contracts" />
+      <End Role="Product" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract42" Association="PRContractModel.RefContract42">
+      <End Role="Contract" EntitySet="Contracts" />
+      <End Role="PaymentRequest" EntitySet="PaymentRequests" />
+    </AssociationSet>
+    <AssociationSet Name="RefContractor25" Association="PRContractModel.RefContractor25">
+      <End Role="Contractor" EntitySet="Contractors" />
+      <End Role="Contract" EntitySet="Contracts" />
+    </AssociationSet>
+    <AssociationSet Name="RefContractType23" Association="PRContractModel.RefContractType23">
+      <End Role="ContractType" EntitySet="ContractTypes" />
+      <End Role="Contract" EntitySet="Contracts" />
+    </AssociationSet>
+    <AssociationSet Name="RefOwner24" Association="PRContractModel.RefOwner24">
+      <End Role="Owner" EntitySet="Owners" />
+      <End Role="Contract" EntitySet="Contracts" />
+    </AssociationSet>
+    <AssociationSet Name="RefFeature19" Association="PRContractModel.RefFeature19">
+      <End Role="Feature" EntitySet="Features" />
+      <End Role="Permission" EntitySet="Permissions" />
+    </AssociationSet>
+    <AssociationSet Name="RefModule12" Association="PRContractModel.RefModule12">
+      <End Role="Module" EntitySet="Modules" />
+      <End Role="Feature" EntitySet="Features" />
+    </AssociationSet>
+    <AssociationSet Name="RefPaymentRequest50" Association="PRContractModel.RefPaymentRequest50">
+      <End Role="PaymentRequest" EntitySet="PaymentRequests" />
+      <End Role="PaymentDetail" EntitySet="PaymentDetails" />
+    </AssociationSet>
+    <AssociationSet Name="RefPaymentRequest54" Association="PRContractModel.RefPaymentRequest54">
+      <End Role="PaymentRequest" EntitySet="PaymentRequests" />
+      <End Role="Publication" EntitySet="Publications" />
+    </AssociationSet>
+    <AssociationSet Name="RefProduct45" Association="PRContractModel.RefProduct45">
+      <End Role="Product" EntitySet="Products" />
+      <End Role="Publication" EntitySet="Publications" />
+    </AssociationSet>
+    <AssociationSet Name="RefProductType31" Association="PRContractModel.RefProductType31">
+      <End Role="ProductType" EntitySet="ProductTypes" />
+      <End Role="Product" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="RefProvider35" Association="PRContractModel.RefProvider35">
+      <End Role="Provider" EntitySet="Providers" />
+      <End Role="Product" EntitySet="Products" />
+    </AssociationSet>
+    <AssociationSet Name="RefProductType21" Association="PRContractModel.RefProductType21">
+      <End Role="ProductType" EntitySet="ProductTypes" />
+      <End Role="ProductType1" EntitySet="ProductTypes" />
+    </AssociationSet>
+    <AssociationSet Name="AspNetUserRoles" Association="PRContractModel.AspNetUserRoles">
+      <End Role="AspNetRole" EntitySet="AspNetRoles" />
+      <End Role="AspNetUser" EntitySet="AspNetUsers" />
+    </AssociationSet>
+    <FunctionImport Name="Proc_Get_Payment_ByRequestID" ReturnType="Collection(PRContractModel.Proc_Get_Payment_ByRequestID_Result)">
+      <Parameter Name="RequestId" Mode="In" Type="Int32" />
+    </FunctionImport>
+    <FunctionImport Name="GetBudgetByProvider" ReturnType="Collection(PRContractModel.BudgetByProvider)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+      <Parameter Name="BudgetId" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <FunctionImport Name="GetTotalBudget" ReturnType="Collection(PRContractModel.GetTotalBudget)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+      <Parameter Name="BudgetId" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <FunctionImport Name="Proc_Get_Payment_ByContract" ReturnType="Collection(PRContractModel.Proc_Get_Payment_ByContract_Result)">
+      <Parameter Name="ContractNumber" Mode="In" Type="String" />
+      <Parameter Name="Status" Mode="In" Type="Int32" />
+      <Parameter Name="ContractTypeId" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <FunctionImport Name="GetRemainBenefit" ReturnType="Collection(PRContractModel.GetRemainBenefit)">
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ContractNumber" Mode="In" Type="String" />
+      <Parameter Name="ContractTypeID" Mode="In" Type="Int64" />
+    </FunctionImport>
+    <FunctionImport Name="GetBeneficierValue" ReturnType="Collection(PRContractModel.GetBeneficierValue)">
+      <Parameter Name="FromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="ToDate" Mode="In" Type="DateTime" />
+      <Parameter Name="BudgetId" Mode="In" Type="Int64" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="Proc_Get_PermissionByUserId_Result">
+    <Property Type="Int64" Name="FeatureId" Nullable="false" />
+    <Property Type="Int64" Name="ModuleId" Nullable="false" />
+    <Property Type="String" Name="Name" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="Description" Nullable="true" MaxLength="255" />
+    <Property Type="String" Name="AccessPath" Nullable="false" MaxLength="255" />
+    <Property Type="DateTime" Name="TimeCreated" Nullable="false" Precision="23" />
+    <Property Type="Binary" Name="TimeUpdated" Nullable="false" MaxLength="8" />
+    <Property Type="String" Name="UpdatedByUser" Nullable="false" MaxLength="150" />
+  </ComplexType>
+  <EntityType Name="Appendix">
+    <Key>
+      <PropertyRef Name="AppendixId" />
+    </Key>
+    <Property Name="AppendixId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ContractId" Type="Int64" Nullable="false" />
+    <Property Name="AppendixType" Type="Int32" Nullable="false" />
+    <Property Name="AmendmentNo" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="AppendixNumber" Type="Int32" Nullable="false" />
+    <Property Name="AmendmentDate" Type="DateTime" Precision="3" />
+    <Property Name="ContractEndDate" Type="DateTime" Precision="0" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="Int32" Nullable="false" />
+    <Property Name="TotalValue" Type="Decimal" Nullable="false" Precision="20" Scale="0" />
+    <NavigationProperty Name="Products" Relationship="PRContractModel.RefAppendix38" FromRole="Appendix" ToRole="Product" />
+    <NavigationProperty Name="Contract" Relationship="PRContractModel.RefContract39" FromRole="Appendix" ToRole="Contract" />
+  </EntityType>
+  <EntityType Name="AspNetRole">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Permissions" Relationship="PRContractModel.RefAspNetRoles56" FromRole="AspNetRole" ToRole="Permission" />
+    <NavigationProperty Name="AspNetUsers" Relationship="PRContractModel.AspNetUserRoles" FromRole="AspNetRole" ToRole="AspNetUser" />
+  </EntityType>
+  <EntityType Name="AspNetUserClaim">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="ClaimType" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="ClaimValue" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AspNetUser" Relationship="PRContractModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUserClaim" ToRole="AspNetUser" />
+  </EntityType>
+  <EntityType Name="AspNetUserLogin">
+    <Key>
+      <PropertyRef Name="LoginProvider" />
+      <PropertyRef Name="ProviderKey" />
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="LoginProvider" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="ProviderKey" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="UserId" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AspNetUser" Relationship="PRContractModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUserLogin" ToRole="AspNetUser" />
+  </EntityType>
+  <EntityType Name="AspNetUser">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+    <Property Name="EmailConfirmed" Type="Boolean" Nullable="false" />
+    <Property Name="PasswordHash" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="SecurityStamp" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumber" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="PhoneNumberConfirmed" Type="Boolean" Nullable="false" />
+    <Property Name="TwoFactorEnabled" Type="Boolean" Nullable="false" />
+    <Property Name="LockoutEndDateUtc" Type="DateTime" Precision="3" />
+    <Property Name="LockoutEnabled" Type="Boolean" Nullable="false" />
+    <Property Name="AccessFailedCount" Type="Int32" Nullable="false" />
+    <Property Name="UserName" Type="String" Nullable="false" MaxLength="256" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="Byte" />
+    <Property Name="OrganizationId" Type="Int32" />
+    <Property Name="ChangePassFirstTime" Type="Int32" Nullable="false" />
+    <Property Name="FullName" Type="String" MaxLength="256" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AspNetUserClaims" Relationship="PRContractModel.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserClaim" />
+    <NavigationProperty Name="AspNetUserLogins" Relationship="PRContractModel.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" FromRole="AspNetUser" ToRole="AspNetUserLogin" />
+    <NavigationProperty Name="AspNetRoles" Relationship="PRContractModel.AspNetUserRoles" FromRole="AspNetUser" ToRole="AspNetRole" />
+  </EntityType>
+  <EntityType Name="Beneficier">
+    <Key>
+      <PropertyRef Name="BeneficierId" />
+    </Key>
+    <Property Name="BeneficierId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Abbreviation" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Publications" Relationship="PRContractModel.RefBeneficier46" FromRole="Beneficier" ToRole="Publication" />
+  </EntityType>
+  <EntityType Name="Budget">
+    <Key>
+      <PropertyRef Name="BudgetId" />
+    </Key>
+    <Property Name="BudgetId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Contracts" Relationship="PRContractModel.RefBudget32" FromRole="Budget" ToRole="Contract" />
+    <NavigationProperty Name="BudgetPlans" Relationship="PRContractModel.RefBudget47" FromRole="Budget" ToRole="BudgetPlan" />
+  </EntityType>
+  <EntityType Name="BudgetPlan">
+    <Key>
+      <PropertyRef Name="PlanId" />
+    </Key>
+    <Property Name="PlanId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="BudgetId" Type="Int64" Nullable="false" />
+    <Property Name="ProviderId" Type="Int64" Nullable="false" />
+    <Property Name="ContractTypeId" Type="Int64" Nullable="false" />
+    <Property Name="PlanYear" Type="Int32" Nullable="false" />
+    <Property Name="PlanNumber" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+    <Property Name="PlanValue" Type="Int64" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Budget" Relationship="PRContractModel.RefBudget47" FromRole="BudgetPlan" ToRole="Budget" />
+    <NavigationProperty Name="ContractType" Relationship="PRContractModel.RefContractType49" FromRole="BudgetPlan" ToRole="ContractType" />
+    <NavigationProperty Name="Provider" Relationship="PRContractModel.RefProvider48" FromRole="BudgetPlan" ToRole="Provider" />
+  </EntityType>
+  <EntityType Name="Contract">
+    <Key>
+      <PropertyRef Name="ContractId" />
+    </Key>
+    <Property Name="ContractId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ContractTypeId" Type="Int64" Nullable="false" />
+    <Property Name="OwnerId" Type="Int64" Nullable="false" />
+    <Property Name="ContractorId" Type="Int64" Nullable="false" />
+    <Property Name="BudgetId" Type="Int64" Nullable="false" />
+    <Property Name="InternalNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ContractNumber" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+    <Property Name="ContractName" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="SignOffDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="StartDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="EndDate" Type="DateTime" Nullable="false" Precision="0" />
+    <Property Name="Status" Type="Int32" Nullable="false" />
+    <Property Name="PaymentMethod" Type="Boolean" Nullable="false" />
+    <Property Name="ProductLimited" Type="Boolean" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="TotalValue" Type="Decimal" Nullable="false" Precision="20" Scale="0" />
+    <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Appendixes" Relationship="PRContractModel.RefContract39" FromRole="Contract" ToRole="Appendix" />
+    <NavigationProperty Name="Budget" Relationship="PRContractModel.RefBudget32" FromRole="Contract" ToRole="Budget" />
+    <NavigationProperty Name="PaymentInfoes" Relationship="PRContractModel.RefContract33" FromRole="Contract" ToRole="PaymentInfo" />
+    <NavigationProperty Name="Products" Relationship="PRContractModel.RefContract40" FromRole="Contract" ToRole="Product" />
+    <NavigationProperty Name="PaymentRequests" Relationship="PRContractModel.RefContract42" FromRole="Contract" ToRole="PaymentRequest" />
+    <NavigationProperty Name="Contractor" Relationship="PRContractModel.RefContractor25" FromRole="Contract" ToRole="Contractor" />
+    <NavigationProperty Name="ContractType" Relationship="PRContractModel.RefContractType23" FromRole="Contract" ToRole="ContractType" />
+    <NavigationProperty Name="Owner" Relationship="PRContractModel.RefOwner24" FromRole="Contract" ToRole="Owner" />
+    <Property Name="Note" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Contractor">
+    <Key>
+      <PropertyRef Name="ContractorId" />
+    </Key>
+    <Property Name="ContractorId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Representative" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="RepresentativeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BankInfo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="TaxCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Contracts" Relationship="PRContractModel.RefContractor25" FromRole="Contractor" ToRole="Contract" />
+    <Property Name="Contact" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="ContractType">
+    <Key>
+      <PropertyRef Name="ContractTypeId" />
+    </Key>
+    <Property Name="ContractTypeId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="BudgetPlans" Relationship="PRContractModel.RefContractType49" FromRole="ContractType" ToRole="BudgetPlan" />
+    <NavigationProperty Name="Contracts" Relationship="PRContractModel.RefContractType23" FromRole="ContractType" ToRole="Contract" />
+  </EntityType>
+  <EntityType Name="Feature">
+    <Key>
+      <PropertyRef Name="FeatureId" />
+    </Key>
+    <Property Name="FeatureId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ModuleId" Type="Int64" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="AccessPath" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Permissions" Relationship="PRContractModel.RefFeature19" FromRole="Feature" ToRole="Permission" />
+    <NavigationProperty Name="Module" Relationship="PRContractModel.RefModule12" FromRole="Feature" ToRole="Module" />
+  </EntityType>
+  <EntityType Name="Module">
+    <Key>
+      <PropertyRef Name="ModuleId" />
+    </Key>
+    <Property Name="ModuleId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Features" Relationship="PRContractModel.RefModule12" FromRole="Module" ToRole="Feature" />
+  </EntityType>
+  <EntityType Name="Owner">
+    <Key>
+      <PropertyRef Name="OwnerId" />
+    </Key>
+    <Property Name="OwnerId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="Representative" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="RepresentativeTitle" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="BankInfo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="TaxCode" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Contracts" Relationship="PRContractModel.RefOwner24" FromRole="Owner" ToRole="Contract" />
+  </EntityType>
+  <EntityType Name="PaymentDetail">
+    <Key>
+      <PropertyRef Name="PaymentDetailId" />
+    </Key>
+    <Property Name="PaymentDetailId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RequestId" Type="Int64" Nullable="false" />
+    <Property Name="PaymentDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="PaymentValue" Type="Int64" Nullable="false" />
+    <Property Name="RemainValue" Type="Int64" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="PaymentRequest" Relationship="PRContractModel.RefPaymentRequest50" FromRole="PaymentDetail" ToRole="PaymentRequest" />
+  </EntityType>
+  <EntityType Name="PaymentInfo">
+    <Key>
+      <PropertyRef Name="PaymentInfoId" />
+    </Key>
+    <Property Name="PaymentInfoId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ContractId" Type="Int64" Nullable="false" />
+    <Property Name="PaymentNumber" Type="Int32" Nullable="false" />
+    <Property Name="PaymentCondition" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Value" Type="Int64" Nullable="false" />
+    <Property Name="Percentage" Type="Decimal" Precision="10" Scale="2" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Contract" Relationship="PRContractModel.RefContract33" FromRole="PaymentInfo" ToRole="Contract" />
+  </EntityType>
+  <EntityType Name="PaymentRequest">
+    <Key>
+      <PropertyRef Name="RequestId" />
+    </Key>
+    <Property Name="RequestId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ContractId" Type="Int64" Nullable="false" />
+    <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="PaymentNumber" Type="Int32" Nullable="false" />
+    <Property Name="Value" Type="Int64" Nullable="false" />
+    <Property Name="TransferDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="CompletionDate" Type="DateTime" Precision="3" />
+    <Property Name="Status" Type="Boolean" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="RequestNumber" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Contract" Relationship="PRContractModel.RefContract42" FromRole="PaymentRequest" ToRole="Contract" />
+    <NavigationProperty Name="PaymentDetails" Relationship="PRContractModel.RefPaymentRequest50" FromRole="PaymentRequest" ToRole="PaymentDetail" />
+    <NavigationProperty Name="Publications" Relationship="PRContractModel.RefPaymentRequest54" FromRole="PaymentRequest" ToRole="Publication" />
+  </EntityType>
+  <EntityType Name="Permission">
+    <Key>
+      <PropertyRef Name="FeatureId" />
+      <PropertyRef Name="Role_Id" />
+    </Key>
+    <Property Name="FeatureId" Type="Int64" Nullable="false" />
+    <Property Name="Status" Type="Boolean" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Role_Id" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="AspNetRole" Relationship="PRContractModel.RefAspNetRoles56" FromRole="Permission" ToRole="AspNetRole" />
+    <NavigationProperty Name="Feature" Relationship="PRContractModel.RefFeature19" FromRole="Permission" ToRole="Feature" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="ProductId" />
+    </Key>
+    <Property Name="ProductId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ContractId" Type="Int64" Nullable="false" />
+    <Property Name="AppendixId" Type="Int64" />
+    <Property Name="ProductTypeId" Type="Int64" Nullable="false" />
+    <Property Name="ProviderId" Type="Int64" Nullable="false" />
+    <Property Name="Position" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="PublicationDate" Type="DateTime" Precision="0" />
+    <Property Name="Quantity" Type="Int32" Nullable="false" />
+    <Property Name="UnitPrice" Type="Int64" Nullable="false" />
+    <Property Name="Cost" Type="Int64" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Appendix" Relationship="PRContractModel.RefAppendix38" FromRole="Product" ToRole="Appendix" />
+    <NavigationProperty Name="Contract" Relationship="PRContractModel.RefContract40" FromRole="Product" ToRole="Contract" />
+    <NavigationProperty Name="Publications" Relationship="PRContractModel.RefProduct45" FromRole="Product" ToRole="Publication" />
+    <NavigationProperty Name="ProductType" Relationship="PRContractModel.RefProductType31" FromRole="Product" ToRole="ProductType" />
+    <NavigationProperty Name="Provider" Relationship="PRContractModel.RefProvider35" FromRole="Product" ToRole="Provider" />
+    <Property Name="Effective" Type="Boolean" />
+  </EntityType>
+  <EntityType Name="ProductType">
+    <Key>
+      <PropertyRef Name="ProductTypeId" />
+    </Key>
+    <Property Name="ProductTypeId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="GroupId" Type="Int64" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Products" Relationship="PRContractModel.RefProductType31" FromRole="ProductType" ToRole="Product" />
+    <NavigationProperty Name="ProductType1" Relationship="PRContractModel.RefProductType21" FromRole="ProductType" ToRole="ProductType1" />
+    <NavigationProperty Name="ProductType2" Relationship="PRContractModel.RefProductType21" FromRole="ProductType1" ToRole="ProductType" />
+  </EntityType>
+  <EntityType Name="Provider">
+    <Key>
+      <PropertyRef Name="ProviderId" />
+    </Key>
+    <Property Name="ProviderId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="PersonInCharge" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="BudgetPlans" Relationship="PRContractModel.RefProvider48" FromRole="Provider" ToRole="BudgetPlan" />
+    <NavigationProperty Name="Products" Relationship="PRContractModel.RefProvider35" FromRole="Provider" ToRole="Product" />
+    <Property Name="Contact" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="Publication">
+    <Key>
+      <PropertyRef Name="PublicationId" />
+    </Key>
+    <Property Name="PublicationId" Type="Int64" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="ProductId" Type="Int64" Nullable="false" />
+    <Property Name="BeneficierId" Type="Int64" Nullable="false" />
+    <Property Name="RequestId" Type="Int64" />
+    <Property Name="PRPlan" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="PublicationDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="Evidence" Type="String" Nullable="false" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="Description" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+    <Property Name="RealisationValue" Type="Int64" Nullable="false" />
+    <Property Name="TimeCreated" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="TimeUpdated" Type="Binary" Nullable="false" MaxLength="8" FixedLength="true" annotation:StoreGeneratedPattern="Computed" />
+    <Property Name="UpdatedByUser" Type="String" Nullable="false" MaxLength="150" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Beneficier" Relationship="PRContractModel.RefBeneficier46" FromRole="Publication" ToRole="Beneficier" />
+    <NavigationProperty Name="PaymentRequest" Relationship="PRContractModel.RefPaymentRequest54" FromRole="Publication" ToRole="PaymentRequest" />
+    <NavigationProperty Name="Product" Relationship="PRContractModel.RefProduct45" FromRole="Publication" ToRole="Product" />
+  </EntityType>
+  <Association Name="RefAppendix38">
+    <End Type="PRContractModel.Appendix" Role="Appendix" Multiplicity="0..1" />
+    <End Type="PRContractModel.Product" Role="Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Appendix">
+        <PropertyRef Name="AppendixId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="AppendixId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract39">
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="1" />
+    <End Type="PRContractModel.Appendix" Role="Appendix" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="Appendix">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefAspNetRoles56">
+    <End Type="PRContractModel.AspNetRole" Role="AspNetRole" Multiplicity="1" />
+    <End Type="PRContractModel.Permission" Role="Permission" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetRole">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Permission">
+        <PropertyRef Name="Role_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+    <End Type="PRContractModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="PRContractModel.AspNetUserClaim" Role="AspNetUserClaim" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUser">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserClaim">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+    <End Type="PRContractModel.AspNetUser" Role="AspNetUser" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Type="PRContractModel.AspNetUserLogin" Role="AspNetUserLogin" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUser">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserLogin">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefBeneficier46">
+    <End Type="PRContractModel.Beneficier" Role="Beneficier" Multiplicity="1" />
+    <End Type="PRContractModel.Publication" Role="Publication" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Beneficier">
+        <PropertyRef Name="BeneficierId" />
+      </Principal>
+      <Dependent Role="Publication">
+        <PropertyRef Name="BeneficierId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefBudget32">
+    <End Type="PRContractModel.Budget" Role="Budget" Multiplicity="1" />
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Budget">
+        <PropertyRef Name="BudgetId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="BudgetId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefBudget47">
+    <End Type="PRContractModel.Budget" Role="Budget" Multiplicity="1" />
+    <End Type="PRContractModel.BudgetPlan" Role="BudgetPlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Budget">
+        <PropertyRef Name="BudgetId" />
+      </Principal>
+      <Dependent Role="BudgetPlan">
+        <PropertyRef Name="BudgetId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContractType49">
+    <End Type="PRContractModel.ContractType" Role="ContractType" Multiplicity="1" />
+    <End Type="PRContractModel.BudgetPlan" Role="BudgetPlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ContractType">
+        <PropertyRef Name="ContractTypeId" />
+      </Principal>
+      <Dependent Role="BudgetPlan">
+        <PropertyRef Name="ContractTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProvider48">
+    <End Type="PRContractModel.Provider" Role="Provider" Multiplicity="1" />
+    <End Type="PRContractModel.BudgetPlan" Role="BudgetPlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Provider">
+        <PropertyRef Name="ProviderId" />
+      </Principal>
+      <Dependent Role="BudgetPlan">
+        <PropertyRef Name="ProviderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract33">
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="1" />
+    <End Type="PRContractModel.PaymentInfo" Role="PaymentInfo" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="PaymentInfo">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract40">
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="1" />
+    <End Type="PRContractModel.Product" Role="Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract42">
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="1" />
+    <End Type="PRContractModel.PaymentRequest" Role="PaymentRequest" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="PaymentRequest">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContractor25">
+    <End Type="PRContractModel.Contractor" Role="Contractor" Multiplicity="1" />
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contractor">
+        <PropertyRef Name="ContractorId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="ContractorId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContractType23">
+    <End Type="PRContractModel.ContractType" Role="ContractType" Multiplicity="1" />
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ContractType">
+        <PropertyRef Name="ContractTypeId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="ContractTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefOwner24">
+    <End Type="PRContractModel.Owner" Role="Owner" Multiplicity="1" />
+    <End Type="PRContractModel.Contract" Role="Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Owner">
+        <PropertyRef Name="OwnerId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="OwnerId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefFeature19">
+    <End Type="PRContractModel.Feature" Role="Feature" Multiplicity="1" />
+    <End Type="PRContractModel.Permission" Role="Permission" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Feature">
+        <PropertyRef Name="FeatureId" />
+      </Principal>
+      <Dependent Role="Permission">
+        <PropertyRef Name="FeatureId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefModule12">
+    <End Type="PRContractModel.Module" Role="Module" Multiplicity="1" />
+    <End Type="PRContractModel.Feature" Role="Feature" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="ModuleId" />
+      </Principal>
+      <Dependent Role="Feature">
+        <PropertyRef Name="ModuleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefPaymentRequest50">
+    <End Type="PRContractModel.PaymentRequest" Role="PaymentRequest" Multiplicity="1" />
+    <End Type="PRContractModel.PaymentDetail" Role="PaymentDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentRequest">
+        <PropertyRef Name="RequestId" />
+      </Principal>
+      <Dependent Role="PaymentDetail">
+        <PropertyRef Name="RequestId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefPaymentRequest54">
+    <End Type="PRContractModel.PaymentRequest" Role="PaymentRequest" Multiplicity="0..1" />
+    <End Type="PRContractModel.Publication" Role="Publication" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentRequest">
+        <PropertyRef Name="RequestId" />
+      </Principal>
+      <Dependent Role="Publication">
+        <PropertyRef Name="RequestId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProduct45">
+    <End Type="PRContractModel.Product" Role="Product" Multiplicity="1" />
+    <End Type="PRContractModel.Publication" Role="Publication" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="ProductId" />
+      </Principal>
+      <Dependent Role="Publication">
+        <PropertyRef Name="ProductId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProductType31">
+    <End Type="PRContractModel.ProductType" Role="ProductType" Multiplicity="1" />
+    <End Type="PRContractModel.Product" Role="Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductType">
+        <PropertyRef Name="ProductTypeId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ProductTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProvider35">
+    <End Type="PRContractModel.Provider" Role="Provider" Multiplicity="1" />
+    <End Type="PRContractModel.Product" Role="Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Provider">
+        <PropertyRef Name="ProviderId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ProviderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProductType21">
+    <End Type="PRContractModel.ProductType" Role="ProductType" Multiplicity="0..1" />
+    <End Type="PRContractModel.ProductType" Role="ProductType1" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductType">
+        <PropertyRef Name="ProductTypeId" />
+      </Principal>
+      <Dependent Role="ProductType1">
+        <PropertyRef Name="GroupId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="AspNetUserRoles">
+    <End Type="PRContractModel.AspNetRole" Role="AspNetRole" Multiplicity="*" />
+    <End Type="PRContractModel.AspNetUser" Role="AspNetUser" Multiplicity="*" />
+  </Association>
+  <ComplexType Name="Proc_Get_Payment_ByRequestID_Result">
+    <Property Type="String" Name="RequestNumber" Nullable="true" MaxLength="100" />
+    <Property Type="Int32" Name="PaymentNumber" Nullable="false" />
+    <Property Type="DateTime" Name="RequestDate" Nullable="false" Precision="23" />
+    <Property Type="String" Name="UpdatedByUser" Nullable="false" MaxLength="150" />
+    <Property Type="DateTime" Name="CompletionDate" Nullable="true" Precision="23" />
+    <Property Type="Int64" Name="OwnerId" Nullable="false" />
+    <Property Type="Int64" Name="Value" Nullable="false" />
+    <Property Type="Int64" Name="PaymentInfoId" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="BudgetByProvider">
+    <Property Type="String" Name="ContractTypeName" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="ProviderName" Nullable="false" MaxLength="150" />
+    <Property Type="Int64" Name="PlanValue" Nullable="false" />
+    <Property Type="Int64" Name="TotalValue" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetTotalBudget">
+    <Property Type="String" Name="Name" Nullable="true" MaxLength="150" />
+    <Property Type="Int64" Name="PlanValue" Nullable="false" />
+    <Property Type="Decimal" Name="TotalValue" Nullable="true" Precision="38" Scale="0" />
+  </ComplexType>
+  <ComplexType Name="Proc_Get_Payment_ByContract_Result">
+    <Property Type="Int64" Name="ContractId" Nullable="false" />
+    <Property Type="String" Name="ContractNumber" Nullable="false" MaxLength="100" />
+    <Property Type="String" Name="ContractName" Nullable="false" MaxLength="255" />
+    <Property Type="Int64" Name="ContractTypeId" Nullable="false" />
+    <Property Type="String" Name="SignOffDate" Nullable="true" MaxLength="10" />
+    <Property Type="Int32" Name="Status" Nullable="false" />
+    <Property Type="Decimal" Name="TotalValue" Nullable="true" Precision="20" Scale="0" />
+    <Property Type="Int64" Name="Value" Nullable="true" />
+    <Property Type="Int64" Name="PaymentValue" Nullable="true" />
+    <Property Type="Boolean" Name="PaymentMethod" Nullable="false" />
+    <Property Type="String" Name="ContractTypeName" Nullable="false" MaxLength="150" />
+    <Property Type="Int64" Name="OwnerId" Nullable="false" />
+    <Property Type="String" Name="OwnerName" Nullable="false" MaxLength="150" />
+    <Property Type="Int64" Name="ContractorId" Nullable="false" />
+    <Property Type="String" Name="ContractorName" Nullable="false" MaxLength="150" />
+    <Property Type="Int32" Name="SumValue" Nullable="false" />
+  </ComplexType>
+  <ComplexType Name="GetRemainBenefit">
+    <Property Type="String" Name="ContractTypeName" Nullable="true" MaxLength="100" />
+    <Property Type="String" Name="ContractNumber" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="ProductTypeName" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="ProviderName" Nullable="true" MaxLength="200" />
+    <Property Type="Int32" Name="Quantity" Nullable="true" />
+    <Property Type="Int64" Name="CProduction" Nullable="true" />
+    <Property Type="Int64" Name="Cost" Nullable="true" />
+    <Property Type="Int64" Name="RealisationValue" Nullable="true" />
+    <Property Type="Int64" Name="UnitPrice" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetBeneficierValue">
+    <Property Type="Int64" Name="BeneficierId" Nullable="false" />
+    <Property Type="String" Name="BeneficierName" Nullable="false" MaxLength="150" />
+    <Property Type="String" Name="PRPlan" Nullable="false" MaxLength="255" />
+    <Property Type="Int64" Name="Value" Nullable="false" />
+  </ComplexType>
+</Schema>

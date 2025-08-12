@@ -1,0 +1,242 @@
+﻿@using CMS.Models.BO
+@using Microsoft.AspNet.Identity
+@using Global = CMS.Models.BO.Global
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>VNPT-NET | Ban Quản Lý Dự Án Hạ Tầng I</title>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta http-equiv="Content-type" content="text/html; charset=utf-8">
+    <meta content="" name="description" />
+    <meta content="" name="author" />
+    <!-- BEGIN GLOBAL MANDATORY STYLES -->
+    @* <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" /> *@
+    <link href="~/assets/admin/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/admin/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/admin/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/admin/global/plugins/select2/select2.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/admin/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/admin/global/plugins/bootstrap-toastr/toastr.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/admin/global/plugins/bootstrap-datepicker/css/datepicker3.css" />
+    <link href="~/assets/admin/global/css/components.css" id="style_components" rel="stylesheet" type="text/css" />
+    <link href="~/assets/admin/global/css/plugins.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/admin/layout/css/layout.css" rel="stylesheet" type="text/css" />
+    <link id="style_color" href="~/assets/admin/layout/css/themes/blue.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/admin/layout/css/custom.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="~/assets/admin/commons/common.css" rel="stylesheet" />
+    <!-- END THEME STYLES -->
+    <link rel="shortcut icon" href="/assets/admin/layout/img/favicon.ico" />
+
+    @RenderSection("PagePluginStyle", false)
+
+    <style>
+
+        .navbar-fixed-left {
+            position: fixed;
+            z-index: 9995;
+        }
+
+        .img-main-logo {
+            margin-top: 10px;
+        }
+
+        .img-main-title {
+            font-weight: bold;
+            color: white;
+            font-size: 15px;
+            padding-top: 13px;
+            padding-left: 5px;
+        }
+
+        table a {
+            margin-bottom: 8px !important;
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+<!-- BEGIN HEADER -->
+<div class="page-header navbar navbar-fixed-top">
+    <!-- BEGIN HEADER INNER -->
+    <div class="page-header-inner">
+        <!-- BEGIN LOGO -->
+        <div class="page-logo">
+            <a href="/Home/Index">
+                <span>
+                    <img class="img-responsive img-main-logo" src="/assets/admin/layout/img/logo_small.png">
+                </span>
+            </a>
+            <a href="/Home/Index">
+                <p class="img-main-title">
+                    BAN QLDAHT I 
+                    @* VNPT-NET | Ban Quản Lý Dự Án Hạ Tầng I *@
+                </p>
+            </a>
+            <div class="menu-toggler sidebar-toggler hide">
+            </div>
+        </div>
+        <!-- END LOGO -->
+        <!-- BEGIN RESPONSIVE MENU TOGGLER -->
+        <a href="javascript:;" class="menu-toggler responsive-toggler" data-toggle="collapse" data-target=".navbar-collapse">
+        </a>
+        <!-- END RESPONSIVE MENU TOGGLER -->
+        <!-- BEGIN TOP NAVIGATION MENU -->
+        @Html.Partial("_LoginPartial")
+        <!-- END TOP NAVIGATION MENU -->
+    </div>
+    <!-- END HEADER INNER -->
+</div>
+<!-- END HEADER -->
+<div class="clearfix">
+</div>
+<!-- BEGIN CONTAINER -->
+<div class="page-container">
+    <!-- BEGIN SIDEBAR -->
+    <div class="page-sidebar-wrapper">
+        <div class="page-sidebar navbar-collapse collapse">
+            <ul class="page-sidebar-menu" data-keep-expanded="false" data-auto-scroll="true" data-slide-speed="200">
+                <li class="sidebar-toggler-wrapper">
+                    <!-- BEGIN SIDEBAR TOGGLER BUTTON -->
+                    <div class="sidebar-toggler">
+                    </div>
+                    <!-- END SIDEBAR TOGGLER BUTTON -->
+                </li>
+                @Html.Menu(User.Identity.GetUserId())
+            </ul>
+            <!-- END SIDEBAR MENU -->
+        </div>
+    </div>
+    <!-- END SIDEBAR -->
+    <div class="page-content-wrapper">
+        <div class="page-content">
+            <div class="row">
+                <div class="col-md-12"></div>
+            </div>
+            @RenderBody()
+        </div>
+    </div>
+</div>
+<!-- END CONTAINER -->
+<!-- BEGIN FOOTER -->
+<div class="page-footer">
+    <div class="page-footer-inner">
+        Copyright &copy; 2023 VNPT-NET | Ban Quản Lý Dự Án Hạ Tầng I.
+    </div>
+    <div class="scroll-to-top">
+        <i class="icon-arrow-up"></i>
+    </div>
+</div>
+<!-- END FOOTER -->
+
+<script src="~/assets/admin/global/plugins/jquery.min.js" type="text/javascript"></script>
+<script src="~/assets/admin/global/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+<script type="text/javascript" src="~/assets/admin/global/plugins/select2/select2.min.js"></script>
+@* <script type="text/javascript" src="~/assets/datatables/js/jquery.dataTables.min.js"></script> *@
+<script type="text/javascript" src="~/assets/global/plugins/datatables/media/js/jquery.dataTables.min.js"></script>
+<script type="text/javascript" src="~/assets/global/plugins/datatables/plugins/bootstrap/dataTables.bootstrap.js"></script>
+<script src="~/assets/datatables/js/dataTables.treeGrid.js"></script>
+@* <script type="text/javascript" src="~/assets/datatables/js/dataTables.fixedHeader.min.js"></script> *@
+<script type="text/javascript" src="~/assets/admin/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.js"></script>
+<script src="~/assets/admin/global/scripts/metronic.js" type="text/javascript"></script>
+<script src="~/assets/admin/layout/scripts/layout.js" type="text/javascript"></script>
+<script src="~/assets/admin/layout/scripts/quick-sidebar.js" type="text/javascript"></script>
+<script src="~/assets/admin/layout/scripts/demo.js" type="text/javascript"></script>
+<script src="~/assets/admin/pages/scripts/components-pickers.js"></script>
+<script src="~/assets/admin/global/plugins/bootstrap-toastr/toastr.min.js"></script>
+<script src="~/assets/ckfinder/ckfinder.js" type="text/javascript"></script>
+@* <script src="~/assets/ckeditor/ckeditor.js" type="text/javascript"></script> *@
+
+
+<script>
+    var rootUrl = window.location.protocol + '//' + window.location.host + '/';
+
+    jQuery(document).ready(function () {
+        Metronic.init(); // init metronic core components
+        Layout.init(); // init current layout
+        QuickSidebar.init(); // init quick sidebar
+        Demo.init(); // init demo features
+        ComponentsPickers.init();
+
+        //        $("#btnSelectImg").click(function () {
+        //            var finder = new CKFinder();
+        //            finder.selectActionFunction = function (fileUrl) {
+        //                $('#txtImgUrl').val(fileUrl);
+        //            };
+        //            finder.popup();
+        //        });
+        //        var editor = CKEDITOR.replace('contenteditor', {
+        //            customConfig: '/Scripts/Plugins/ckeditor/article.js',
+        //        });
+
+        $('#tbl-common').DataTable({
+            "pageLength": 10,
+            "pagingType": "bootstrap_full_number",
+            "language": {
+                "search": "Tìm kiếm: ",
+                "lengthMenu": "  _MENU_ bản ghi",
+                "paginate": {
+                    "previous": "Prev",
+                    "next": "Next",
+                    "last": "Last",
+                    "first": "First"
+                },
+                "emptyTable": "Không có dữ liệu trong bảng",
+                "info": "Bản ghi _START_ tới _END_ của _TOTAL_ bản ghi",
+                "infoEmpty": "Không tìm thấy bản ghi nào",
+                "infoFiltered": "(được lọc từ _MAX_ bản ghi)",
+                "lengthMenu": "Hiển thị _MENU_ bản ghi",
+                "zeroRecords": "Không có bản ghi nào được tìm thấy"
+            }
+        });
+
+        $(".date-picker-year").datepicker({
+            format: "yyyy",
+            viewMode: "years",
+            minViewMode: "years",
+            autoclose: true //to close picker once year is selected
+        });
+
+        $(".date-picker-month").datepicker({
+            format: "mm",
+            viewMode: "months",
+            minViewMode: "months",
+            autoclose: true //to close picker once year is selected
+        });
+
+//        $('.action-admin').removeClass("hide");
+//        var checkRole = '@User.IsInRole("Administrators")';
+//        if (checkRole.toString() === 'True') {
+//            $('.action-admin').removeClass("hide");
+//        }
+//        else {
+//            $('.action-admin').addClass("hide");
+//        }
+    });
+
+    toastr.options = {
+    "closeButton": true,
+    "debug": false,
+    "positionClass": "toast-top-right",
+    "onclick": null,
+    "showDuration": "200",
+    "hideDuration": "200",
+    "timeOut": "2000",
+    "extendedTimeOut": "1000",
+    "showEasing": "swing",
+    "hideEasing": "linear",
+    "showMethod": "fadeIn",
+    "hideMethod": "fadeOut"
+};
+
+</script>
+
+@*@Scripts.Render("~/bundles/jquery")
+        @Scripts.Render("~/bundles/bootstrap")*@
+<script src="~/assets/global/global.js"></script>
+@RenderSection("scripts", false)
+</body>
+</html>

@@ -1,0 +1,805 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="PRContractModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+  <EntityType Name="Appendix">
+    <Key>
+      <PropertyRef Name="AppendixId" />
+    </Key>
+    <Property Name="AppendixId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractId" Type="bigint" Nullable="false" />
+    <Property Name="AppendixType" Type="int" Nullable="false" />
+    <Property Name="AmendmentNo" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="AppendixNumber" Type="int" Nullable="false" />
+    <Property Name="AmendmentDate" Type="datetime" />
+    <Property Name="ContractEndDate" Type="date" />
+    <Property Name="TotalValue" Type="decimal" Precision="20" Scale="0" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Status" Type="int" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetRoles">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="256" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUserClaims">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="ClaimType" Type="nvarchar(max)" />
+    <Property Name="ClaimValue" Type="nvarchar(max)" />
+  </EntityType>
+  <EntityType Name="AspNetUserLogins">
+    <Key>
+      <PropertyRef Name="LoginProvider" />
+      <PropertyRef Name="ProviderKey" />
+      <PropertyRef Name="UserId" />
+    </Key>
+    <Property Name="LoginProvider" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="ProviderKey" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUserRoles">
+    <Key>
+      <PropertyRef Name="UserId" />
+      <PropertyRef Name="RoleId" />
+    </Key>
+    <Property Name="UserId" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="RoleId" Type="nvarchar" MaxLength="128" Nullable="false" />
+  </EntityType>
+  <EntityType Name="AspNetUsers">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+    <Property Name="Email" Type="nvarchar" MaxLength="256" />
+    <Property Name="EmailConfirmed" Type="bit" Nullable="false" />
+    <Property Name="PasswordHash" Type="nvarchar(max)" />
+    <Property Name="SecurityStamp" Type="nvarchar(max)" />
+    <Property Name="PhoneNumber" Type="nvarchar(max)" />
+    <Property Name="PhoneNumberConfirmed" Type="bit" Nullable="false" />
+    <Property Name="TwoFactorEnabled" Type="bit" Nullable="false" />
+    <Property Name="LockoutEndDateUtc" Type="datetime" />
+    <Property Name="LockoutEnabled" Type="bit" Nullable="false" />
+    <Property Name="AccessFailedCount" Type="int" Nullable="false" />
+    <Property Name="UserName" Type="nvarchar" MaxLength="256" Nullable="false" />
+    <Property Name="Status" Type="tinyint" />
+    <Property Name="OrganizationId" Type="int" />
+    <Property Name="ChangePassFirstTime" Type="int" Nullable="false" />
+    <Property Name="FullName" Type="nvarchar" MaxLength="256" />
+  </EntityType>
+  <EntityType Name="Beneficier">
+    <Key>
+      <PropertyRef Name="BeneficierId" />
+    </Key>
+    <Property Name="BeneficierId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Abbreviation" Type="nvarchar" MaxLength="10" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Budget">
+    <Key>
+      <PropertyRef Name="BudgetId" />
+    </Key>
+    <Property Name="BudgetId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="BudgetPlan">
+    <Key>
+      <PropertyRef Name="PlanId" />
+    </Key>
+    <Property Name="PlanId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="BudgetId" Type="bigint" Nullable="false" />
+    <Property Name="ProviderId" Type="bigint" Nullable="false" />
+    <Property Name="ContractTypeId" Type="bigint" Nullable="false" />
+    <Property Name="PlanYear" Type="int" Nullable="false" />
+    <Property Name="PlanNumber" Type="nvarchar" MaxLength="10" />
+    <Property Name="PlanValue" Type="bigint" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Contract">
+    <Key>
+      <PropertyRef Name="ContractId" />
+    </Key>
+    <Property Name="ContractId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractTypeId" Type="bigint" Nullable="false" />
+    <Property Name="OwnerId" Type="bigint" Nullable="false" />
+    <Property Name="ContractorId" Type="bigint" Nullable="false" />
+    <Property Name="BudgetId" Type="bigint" Nullable="false" />
+    <Property Name="InternalNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ContractNumber" Type="nvarchar" MaxLength="100" Nullable="false" />
+    <Property Name="ContractName" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="SignOffDate" Type="date" Nullable="false" />
+    <Property Name="StartDate" Type="date" Nullable="false" />
+    <Property Name="EndDate" Type="date" Nullable="false" />
+    <Property Name="Status" Type="int" Nullable="false" />
+    <Property Name="TotalValue" Type="decimal" Precision="20" Scale="0" Nullable="false" />
+    <Property Name="PaymentMethod" Type="bit" Nullable="false" />
+    <Property Name="ProductLimited" Type="bit" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="500" />
+    <Property Name="Note" Type="nvarchar" MaxLength="1000" />
+  </EntityType>
+  <EntityType Name="Contractor">
+    <Key>
+      <PropertyRef Name="ContractorId" />
+    </Key>
+    <Property Name="ContractorId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="255" />
+    <Property Name="Telephone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Representative" Type="nvarchar" MaxLength="50" />
+    <Property Name="RepresentativeTitle" Type="nvarchar" MaxLength="50" />
+    <Property Name="BankInfo" Type="nvarchar" MaxLength="150" />
+    <Property Name="TaxCode" Type="nvarchar" MaxLength="20" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Contact" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="ContractType">
+    <Key>
+      <PropertyRef Name="ContractTypeId" />
+    </Key>
+    <Property Name="ContractTypeId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Feature">
+    <Key>
+      <PropertyRef Name="FeatureId" />
+    </Key>
+    <Property Name="FeatureId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ModuleId" Type="bigint" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="AccessPath" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Module">
+    <Key>
+      <PropertyRef Name="ModuleId" />
+    </Key>
+    <Property Name="ModuleId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Owner">
+    <Key>
+      <PropertyRef Name="OwnerId" />
+    </Key>
+    <Property Name="OwnerId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="255" />
+    <Property Name="Telephone" Type="nvarchar" MaxLength="20" />
+    <Property Name="Representative" Type="nvarchar" MaxLength="50" />
+    <Property Name="RepresentativeTitle" Type="nvarchar" MaxLength="50" />
+    <Property Name="BankInfo" Type="nvarchar" MaxLength="150" />
+    <Property Name="TaxCode" Type="nvarchar" MaxLength="20" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PaymentDetail">
+    <Key>
+      <PropertyRef Name="PaymentDetailId" />
+    </Key>
+    <Property Name="PaymentDetailId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="RequestId" Type="bigint" Nullable="false" />
+    <Property Name="PaymentDate" Type="datetime" Nullable="false" />
+    <Property Name="PaymentValue" Type="bigint" Nullable="false" />
+    <Property Name="RemainValue" Type="bigint" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PaymentInfo">
+    <Key>
+      <PropertyRef Name="PaymentInfoId" />
+    </Key>
+    <Property Name="PaymentInfoId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractId" Type="bigint" Nullable="false" />
+    <Property Name="PaymentNumber" Type="int" Nullable="false" />
+    <Property Name="PaymentCondition" Type="nvarchar" MaxLength="255" />
+    <Property Name="Value" Type="bigint" Nullable="false" />
+    <Property Name="Percentage" Type="decimal" Precision="10" Scale="2" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="PaymentRequest">
+    <Key>
+      <PropertyRef Name="RequestId" />
+    </Key>
+    <Property Name="RequestId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractId" Type="bigint" Nullable="false" />
+    <Property Name="RequestDate" Type="datetime" Nullable="false" />
+    <Property Name="PaymentNumber" Type="int" Nullable="false" />
+    <Property Name="Value" Type="bigint" Nullable="false" />
+    <Property Name="TransferDate" Type="datetime" Nullable="false" />
+    <Property Name="CompletionDate" Type="datetime" />
+    <Property Name="Status" Type="bit" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="RequestNumber" Type="nvarchar" MaxLength="100" />
+  </EntityType>
+  <EntityType Name="Permission">
+    <Key>
+      <PropertyRef Name="FeatureId" />
+      <PropertyRef Name="Role_Id" />
+    </Key>
+    <Property Name="FeatureId" Type="bigint" Nullable="false" />
+    <Property Name="Status" Type="bit" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Role_Id" Type="nvarchar" MaxLength="128" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Product">
+    <Key>
+      <PropertyRef Name="ProductId" />
+    </Key>
+    <Property Name="ProductId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ContractId" Type="bigint" Nullable="false" />
+    <Property Name="AppendixId" Type="bigint" />
+    <Property Name="ProductTypeId" Type="bigint" Nullable="false" />
+    <Property Name="ProviderId" Type="bigint" Nullable="false" />
+    <Property Name="Position" Type="nvarchar" MaxLength="255" />
+    <Property Name="PublicationDate" Type="date" />
+    <Property Name="Quantity" Type="int" Nullable="false" />
+    <Property Name="UnitPrice" Type="bigint" Nullable="false" />
+    <Property Name="Cost" Type="bigint" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Effective" Type="bit" />
+  </EntityType>
+  <EntityType Name="ProductType">
+    <Key>
+      <PropertyRef Name="ProductTypeId" />
+    </Key>
+    <Property Name="ProductTypeId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="GroupId" Type="bigint" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <EntityType Name="Provider">
+    <Key>
+      <PropertyRef Name="ProviderId" />
+    </Key>
+    <Property Name="ProviderId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="Name" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="PersonInCharge" Type="nvarchar" MaxLength="50" />
+    <Property Name="Email" Type="nvarchar" MaxLength="50" />
+    <Property Name="Telephone" Type="nvarchar" MaxLength="20" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+    <Property Name="Address" Type="nvarchar" MaxLength="255" />
+    <Property Name="Contact" Type="nvarchar" MaxLength="500" />
+  </EntityType>
+  <EntityType Name="Publication">
+    <Key>
+      <PropertyRef Name="PublicationId" />
+    </Key>
+    <Property Name="PublicationId" Type="bigint" StoreGeneratedPattern="Identity" Nullable="false" />
+    <Property Name="ProductId" Type="bigint" Nullable="false" />
+    <Property Name="BeneficierId" Type="bigint" Nullable="false" />
+    <Property Name="RequestId" Type="bigint" />
+    <Property Name="PRPlan" Type="nvarchar" MaxLength="255" />
+    <Property Name="PublicationDate" Type="datetime" Nullable="false" />
+    <Property Name="Evidence" Type="nvarchar" MaxLength="255" Nullable="false" />
+    <Property Name="Description" Type="nvarchar" MaxLength="255" />
+    <Property Name="RealisationValue" Type="bigint" Nullable="false" />
+    <Property Name="TimeCreated" Type="datetime" Nullable="false" />
+    <Property Name="TimeUpdated" Type="timestamp" StoreGeneratedPattern="Computed" Nullable="false" />
+    <Property Name="UpdatedByUser" Type="nvarchar" MaxLength="150" Nullable="false" />
+  </EntityType>
+  <Association Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+    <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AspNetUserClaims" Type="Self.AspNetUserClaims" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserClaims">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+    <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AspNetUserLogins" Type="Self.AspNetUserLogins" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserLogins">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+    <End Role="AspNetRoles" Type="Self.AspNetRoles" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetRoles">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserRoles">
+        <PropertyRef Name="RoleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+    <End Role="AspNetUsers" Type="Self.AspNetUsers" Multiplicity="1">
+      <OnDelete Action="Cascade" />
+    </End>
+    <End Role="AspNetUserRoles" Type="Self.AspNetUserRoles" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetUsers">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="AspNetUserRoles">
+        <PropertyRef Name="UserId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefAppendix38">
+    <End Role="Appendix" Type="Self.Appendix" Multiplicity="0..1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Appendix">
+        <PropertyRef Name="AppendixId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="AppendixId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefAspNetRoles56">
+    <End Role="AspNetRoles" Type="Self.AspNetRoles" Multiplicity="1" />
+    <End Role="Permission" Type="Self.Permission" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="AspNetRoles">
+        <PropertyRef Name="Id" />
+      </Principal>
+      <Dependent Role="Permission">
+        <PropertyRef Name="Role_Id" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefBeneficier46">
+    <End Role="Beneficier" Type="Self.Beneficier" Multiplicity="1" />
+    <End Role="Publication" Type="Self.Publication" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Beneficier">
+        <PropertyRef Name="BeneficierId" />
+      </Principal>
+      <Dependent Role="Publication">
+        <PropertyRef Name="BeneficierId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefBudget32">
+    <End Role="Budget" Type="Self.Budget" Multiplicity="1" />
+    <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Budget">
+        <PropertyRef Name="BudgetId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="BudgetId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefBudget47">
+    <End Role="Budget" Type="Self.Budget" Multiplicity="1" />
+    <End Role="BudgetPlan" Type="Self.BudgetPlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Budget">
+        <PropertyRef Name="BudgetId" />
+      </Principal>
+      <Dependent Role="BudgetPlan">
+        <PropertyRef Name="BudgetId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract33">
+    <End Role="Contract" Type="Self.Contract" Multiplicity="1" />
+    <End Role="PaymentInfo" Type="Self.PaymentInfo" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="PaymentInfo">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract39">
+    <End Role="Contract" Type="Self.Contract" Multiplicity="1" />
+    <End Role="Appendix" Type="Self.Appendix" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="Appendix">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract40">
+    <End Role="Contract" Type="Self.Contract" Multiplicity="1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContract42">
+    <End Role="Contract" Type="Self.Contract" Multiplicity="1" />
+    <End Role="PaymentRequest" Type="Self.PaymentRequest" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contract">
+        <PropertyRef Name="ContractId" />
+      </Principal>
+      <Dependent Role="PaymentRequest">
+        <PropertyRef Name="ContractId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContractor25">
+    <End Role="Contractor" Type="Self.Contractor" Multiplicity="1" />
+    <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Contractor">
+        <PropertyRef Name="ContractorId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="ContractorId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContractType23">
+    <End Role="ContractType" Type="Self.ContractType" Multiplicity="1" />
+    <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ContractType">
+        <PropertyRef Name="ContractTypeId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="ContractTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefContractType49">
+    <End Role="ContractType" Type="Self.ContractType" Multiplicity="1" />
+    <End Role="BudgetPlan" Type="Self.BudgetPlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ContractType">
+        <PropertyRef Name="ContractTypeId" />
+      </Principal>
+      <Dependent Role="BudgetPlan">
+        <PropertyRef Name="ContractTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefFeature19">
+    <End Role="Feature" Type="Self.Feature" Multiplicity="1" />
+    <End Role="Permission" Type="Self.Permission" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Feature">
+        <PropertyRef Name="FeatureId" />
+      </Principal>
+      <Dependent Role="Permission">
+        <PropertyRef Name="FeatureId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefModule12">
+    <End Role="Module" Type="Self.Module" Multiplicity="1" />
+    <End Role="Feature" Type="Self.Feature" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Module">
+        <PropertyRef Name="ModuleId" />
+      </Principal>
+      <Dependent Role="Feature">
+        <PropertyRef Name="ModuleId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefOwner24">
+    <End Role="Owner" Type="Self.Owner" Multiplicity="1" />
+    <End Role="Contract" Type="Self.Contract" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Owner">
+        <PropertyRef Name="OwnerId" />
+      </Principal>
+      <Dependent Role="Contract">
+        <PropertyRef Name="OwnerId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefPaymentRequest50">
+    <End Role="PaymentRequest" Type="Self.PaymentRequest" Multiplicity="1" />
+    <End Role="PaymentDetail" Type="Self.PaymentDetail" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentRequest">
+        <PropertyRef Name="RequestId" />
+      </Principal>
+      <Dependent Role="PaymentDetail">
+        <PropertyRef Name="RequestId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefPaymentRequest54">
+    <End Role="PaymentRequest" Type="Self.PaymentRequest" Multiplicity="0..1" />
+    <End Role="Publication" Type="Self.Publication" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="PaymentRequest">
+        <PropertyRef Name="RequestId" />
+      </Principal>
+      <Dependent Role="Publication">
+        <PropertyRef Name="RequestId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProduct45">
+    <End Role="Product" Type="Self.Product" Multiplicity="1" />
+    <End Role="Publication" Type="Self.Publication" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Product">
+        <PropertyRef Name="ProductId" />
+      </Principal>
+      <Dependent Role="Publication">
+        <PropertyRef Name="ProductId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProductType21">
+    <End Role="ProductType" Type="Self.ProductType" Multiplicity="0..1" />
+    <End Role="ProductType1" Type="Self.ProductType" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductType">
+        <PropertyRef Name="ProductTypeId" />
+      </Principal>
+      <Dependent Role="ProductType1">
+        <PropertyRef Name="GroupId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProductType31">
+    <End Role="ProductType" Type="Self.ProductType" Multiplicity="1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="ProductType">
+        <PropertyRef Name="ProductTypeId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ProductTypeId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProvider35">
+    <End Role="Provider" Type="Self.Provider" Multiplicity="1" />
+    <End Role="Product" Type="Self.Product" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Provider">
+        <PropertyRef Name="ProviderId" />
+      </Principal>
+      <Dependent Role="Product">
+        <PropertyRef Name="ProviderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="RefProvider48">
+    <End Role="Provider" Type="Self.Provider" Multiplicity="1" />
+    <End Role="BudgetPlan" Type="Self.BudgetPlan" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Provider">
+        <PropertyRef Name="ProviderId" />
+      </Principal>
+      <Dependent Role="BudgetPlan">
+        <PropertyRef Name="ProviderId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Function Name="GetBeneficierValue" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FromDate" Type="datetime2" Mode="In" />
+    <Parameter Name="ToDate" Type="datetime2" Mode="In" />
+    <Parameter Name="BudgetId" Type="bigint" Mode="In" />
+  </Function>
+  <Function Name="GetBudgetByProvider" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FromDate" Type="datetime2" Mode="In" />
+    <Parameter Name="ToDate" Type="datetime2" Mode="In" />
+    <Parameter Name="BudgetId" Type="bigint" Mode="In" />
+  </Function>
+  <Function Name="GetRemainBenefit" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ToDate" Type="datetime2" Mode="In" />
+    <Parameter Name="ContractNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="ContractTypeID" Type="bigint" Mode="In" />
+  </Function>
+  <Function Name="GetTotalBudget" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="FromDate" Type="datetime2" Mode="In" />
+    <Parameter Name="ToDate" Type="datetime2" Mode="In" />
+    <Parameter Name="BudgetId" Type="bigint" Mode="In" />
+  </Function>
+  <Function Name="Proc_Get_Payment_ByContract" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="ContractNumber" Type="nvarchar" Mode="In" />
+    <Parameter Name="Status" Type="int" Mode="In" />
+    <Parameter Name="ContractTypeId" Type="bigint" Mode="In" />
+  </Function>
+  <Function Name="Proc_Get_Payment_ByRequestID" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="RequestId" Type="int" Mode="In" />
+  </Function>
+  <Function Name="Proc_Get_PermissionByUserId" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+    <Parameter Name="UserId" Type="nvarchar" Mode="In" />
+  </Function>
+  <EntityContainer Name="PRContractModelStoreContainer">
+    <EntitySet Name="Appendix" EntityType="Self.Appendix" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetRoles" EntityType="Self.AspNetRoles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUserClaims" EntityType="Self.AspNetUserClaims" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUserLogins" EntityType="Self.AspNetUserLogins" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUserRoles" EntityType="Self.AspNetUserRoles" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="AspNetUsers" EntityType="Self.AspNetUsers" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Beneficier" EntityType="Self.Beneficier" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Budget" EntityType="Self.Budget" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="BudgetPlan" EntityType="Self.BudgetPlan" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Contract" EntityType="Self.Contract" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Contractor" EntityType="Self.Contractor" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ContractType" EntityType="Self.ContractType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Feature" EntityType="Self.Feature" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Module" EntityType="Self.Module" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Owner" EntityType="Self.Owner" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentDetail" EntityType="Self.PaymentDetail" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentInfo" EntityType="Self.PaymentInfo" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="PaymentRequest" EntityType="Self.PaymentRequest" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Permission" EntityType="Self.Permission" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Product" EntityType="Self.Product" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="ProductType" EntityType="Self.ProductType" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Provider" EntityType="Self.Provider" Schema="dbo" store:Type="Tables" />
+    <EntitySet Name="Publication" EntityType="Self.Publication" Schema="dbo" store:Type="Tables" />
+    <AssociationSet Name="FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserClaims_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserClaims" EntitySet="AspNetUserClaims" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserLogins_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserLogins" EntitySet="AspNetUserLogins" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId" Association="Self.FK_dbo_AspNetUserRoles_dbo_AspNetRoles_RoleId">
+      <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+      <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+    </AssociationSet>
+    <AssociationSet Name="FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId" Association="Self.FK_dbo_AspNetUserRoles_dbo_AspNetUsers_UserId">
+      <End Role="AspNetUsers" EntitySet="AspNetUsers" />
+      <End Role="AspNetUserRoles" EntitySet="AspNetUserRoles" />
+    </AssociationSet>
+    <AssociationSet Name="RefAppendix38" Association="Self.RefAppendix38">
+      <End Role="Appendix" EntitySet="Appendix" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="RefAspNetRoles56" Association="Self.RefAspNetRoles56">
+      <End Role="AspNetRoles" EntitySet="AspNetRoles" />
+      <End Role="Permission" EntitySet="Permission" />
+    </AssociationSet>
+    <AssociationSet Name="RefBeneficier46" Association="Self.RefBeneficier46">
+      <End Role="Beneficier" EntitySet="Beneficier" />
+      <End Role="Publication" EntitySet="Publication" />
+    </AssociationSet>
+    <AssociationSet Name="RefBudget32" Association="Self.RefBudget32">
+      <End Role="Budget" EntitySet="Budget" />
+      <End Role="Contract" EntitySet="Contract" />
+    </AssociationSet>
+    <AssociationSet Name="RefBudget47" Association="Self.RefBudget47">
+      <End Role="Budget" EntitySet="Budget" />
+      <End Role="BudgetPlan" EntitySet="BudgetPlan" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract33" Association="Self.RefContract33">
+      <End Role="Contract" EntitySet="Contract" />
+      <End Role="PaymentInfo" EntitySet="PaymentInfo" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract39" Association="Self.RefContract39">
+      <End Role="Contract" EntitySet="Contract" />
+      <End Role="Appendix" EntitySet="Appendix" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract40" Association="Self.RefContract40">
+      <End Role="Contract" EntitySet="Contract" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="RefContract42" Association="Self.RefContract42">
+      <End Role="Contract" EntitySet="Contract" />
+      <End Role="PaymentRequest" EntitySet="PaymentRequest" />
+    </AssociationSet>
+    <AssociationSet Name="RefContractor25" Association="Self.RefContractor25">
+      <End Role="Contractor" EntitySet="Contractor" />
+      <End Role="Contract" EntitySet="Contract" />
+    </AssociationSet>
+    <AssociationSet Name="RefContractType23" Association="Self.RefContractType23">
+      <End Role="ContractType" EntitySet="ContractType" />
+      <End Role="Contract" EntitySet="Contract" />
+    </AssociationSet>
+    <AssociationSet Name="RefContractType49" Association="Self.RefContractType49">
+      <End Role="ContractType" EntitySet="ContractType" />
+      <End Role="BudgetPlan" EntitySet="BudgetPlan" />
+    </AssociationSet>
+    <AssociationSet Name="RefFeature19" Association="Self.RefFeature19">
+      <End Role="Feature" EntitySet="Feature" />
+      <End Role="Permission" EntitySet="Permission" />
+    </AssociationSet>
+    <AssociationSet Name="RefModule12" Association="Self.RefModule12">
+      <End Role="Module" EntitySet="Module" />
+      <End Role="Feature" EntitySet="Feature" />
+    </AssociationSet>
+    <AssociationSet Name="RefOwner24" Association="Self.RefOwner24">
+      <End Role="Owner" EntitySet="Owner" />
+      <End Role="Contract" EntitySet="Contract" />
+    </AssociationSet>
+    <AssociationSet Name="RefPaymentRequest50" Association="Self.RefPaymentRequest50">
+      <End Role="PaymentRequest" EntitySet="PaymentRequest" />
+      <End Role="PaymentDetail" EntitySet="PaymentDetail" />
+    </AssociationSet>
+    <AssociationSet Name="RefPaymentRequest54" Association="Self.RefPaymentRequest54">
+      <End Role="PaymentRequest" EntitySet="PaymentRequest" />
+      <End Role="Publication" EntitySet="Publication" />
+    </AssociationSet>
+    <AssociationSet Name="RefProduct45" Association="Self.RefProduct45">
+      <End Role="Product" EntitySet="Product" />
+      <End Role="Publication" EntitySet="Publication" />
+    </AssociationSet>
+    <AssociationSet Name="RefProductType21" Association="Self.RefProductType21">
+      <End Role="ProductType" EntitySet="ProductType" />
+      <End Role="ProductType1" EntitySet="ProductType" />
+    </AssociationSet>
+    <AssociationSet Name="RefProductType31" Association="Self.RefProductType31">
+      <End Role="ProductType" EntitySet="ProductType" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="RefProvider35" Association="Self.RefProvider35">
+      <End Role="Provider" EntitySet="Provider" />
+      <End Role="Product" EntitySet="Product" />
+    </AssociationSet>
+    <AssociationSet Name="RefProvider48" Association="Self.RefProvider48">
+      <End Role="Provider" EntitySet="Provider" />
+      <End Role="BudgetPlan" EntitySet="BudgetPlan" />
+    </AssociationSet>
+  </EntityContainer>
+</Schema>

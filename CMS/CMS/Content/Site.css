@@ -1,0 +1,147 @@
+﻿.m-t-small {
+  margin-top: 5px;
+}
+
+.m-t-normal {
+  margin-top: 10px;
+}
+
+.m-t-large {
+  margin-top: 15px;
+}
+
+.m-b-small {
+  margin-bottom: 5px;
+}
+
+.m-b-normal {
+  margin-bottom: 10px;
+}
+
+.m-b-large {
+  margin-bottom: 15px;
+}
+
+.m-l-small {
+  margin-left: 5px;
+}
+
+.m-l-normal {
+  margin-left: 10px;
+}
+
+.m-l-large {
+  margin-left: 15px;
+}
+
+.m-r-small {
+  margin-right: 5px;
+}
+
+.m-r-normal {
+  margin-right: 10px;
+}
+
+.m-r-large {
+  margin-right: 15px;
+}
+
+.p-t-small {
+  padding-top: 5px;
+}
+
+.p-t-normal {
+  padding-top: 10px;
+}
+
+.p-t-large {
+  padding-top: 15px;
+}
+
+.p-b-small {
+  padding-bottom: 5px;
+}
+
+.p-b-normal {
+  padding-bottom: 10px;
+}
+
+.p-b-large {
+  padding-bottom: 15px;
+}
+
+.p-l-small {
+  padding-left: 5px;
+}
+
+.p-l-normal {
+  padding-left: 10px;
+}
+
+.p-l-large {
+  padding-left: 15px;
+}
+
+.p-r-small {
+  padding-right: 5px;
+}
+
+.p-r-normal {
+  padding-right: 10px;
+}
+
+.p-r-large {
+  padding-right: 15px;
+}
+
+.form-action {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+.transparent-form {
+  background: transparent !important;
+  border: none !important;
+}
+
+.table tr {
+  cursor: pointer;
+}
+
+.table .selected {
+  background-color: #E5E5E5 !important;
+}
+
+table.dataTable tbody td {
+  word-break: break-word;
+  vertical-align: top;
+}
+
+.dataTables_length select {
+  margin-left: 1em;
+}
+
+#contract-payment_length, #contract-product-list_length, #contract-list_length {
+  float: right !important;
+}
+
+.flex {
+  display: flex;
+}
+
+#contract-upload {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: dashed 1px;
+}
+
+.logo-default {
+  margin-top: 3px !important;
+}
+
+.center-childs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

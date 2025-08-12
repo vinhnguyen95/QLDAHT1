@@ -1,0 +1,284 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="CMSModelStoreContainer" CdmEntityContainer="CMSEntities">
+    <EntitySetMapping Name="C__MigrationHistory">
+      <EntityTypeMapping TypeName="CMSModel.C__MigrationHistory">
+        <MappingFragment StoreEntitySet="__MigrationHistory">
+          <ScalarProperty Name="MigrationId" ColumnName="MigrationId" />
+          <ScalarProperty Name="ContextKey" ColumnName="ContextKey" />
+          <ScalarProperty Name="Model" ColumnName="Model" />
+          <ScalarProperty Name="ProductVersion" ColumnName="ProductVersion" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetRoles">
+      <EntityTypeMapping TypeName="CMSModel.AspNetRole">
+        <MappingFragment StoreEntitySet="AspNetRoles">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetUserClaims">
+      <EntityTypeMapping TypeName="CMSModel.AspNetUserClaim">
+        <MappingFragment StoreEntitySet="AspNetUserClaims">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="ClaimType" ColumnName="ClaimType" />
+          <ScalarProperty Name="ClaimValue" ColumnName="ClaimValue" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetUserLogins">
+      <EntityTypeMapping TypeName="CMSModel.AspNetUserLogin">
+        <MappingFragment StoreEntitySet="AspNetUserLogins">
+          <ScalarProperty Name="LoginProvider" ColumnName="LoginProvider" />
+          <ScalarProperty Name="ProviderKey" ColumnName="ProviderKey" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AspNetUsers">
+      <EntityTypeMapping TypeName="CMSModel.AspNetUser">
+        <MappingFragment StoreEntitySet="AspNetUsers">
+          <ScalarProperty Name="Id" ColumnName="Id" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="EmailConfirmed" ColumnName="EmailConfirmed" />
+          <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+          <ScalarProperty Name="SecurityStamp" ColumnName="SecurityStamp" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="PhoneNumberConfirmed" ColumnName="PhoneNumberConfirmed" />
+          <ScalarProperty Name="TwoFactorEnabled" ColumnName="TwoFactorEnabled" />
+          <ScalarProperty Name="LockoutEndDateUtc" ColumnName="LockoutEndDateUtc" />
+          <ScalarProperty Name="LockoutEnabled" ColumnName="LockoutEnabled" />
+          <ScalarProperty Name="AccessFailedCount" ColumnName="AccessFailedCount" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OrganizationId" ColumnName="OrganizationId" />
+          <ScalarProperty Name="ChangePassFirstTime" ColumnName="ChangePassFirstTime" />
+          <ScalarProperty Name="FullName" ColumnName="FullName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Features">
+      <EntityTypeMapping TypeName="CMSModel.Feature">
+        <MappingFragment StoreEntitySet="Feature">
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="AccessPath" ColumnName="AccessPath" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="TimeUpdated" ColumnName="TimeUpdated" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Modules">
+      <EntityTypeMapping TypeName="CMSModel.Module">
+        <MappingFragment StoreEntitySet="Module">
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="TimeUpdated" ColumnName="TimeUpdated" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Permissions">
+      <EntityTypeMapping TypeName="CMSModel.Permission">
+        <MappingFragment StoreEntitySet="Permission">
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="TimeUpdated" ColumnName="TimeUpdated" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="Role_Id" ColumnName="Role_Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="AspNetUserRoles" TypeName="CMSModel.AspNetUserRoles" StoreEntitySet="AspNetUserRoles">
+      <EndProperty Name="AspNetRoles">
+        <ScalarProperty Name="Id" ColumnName="RoleId" />
+      </EndProperty>
+      <EndProperty Name="AspNetUsers">
+        <ScalarProperty Name="Id" ColumnName="UserId" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <FunctionImportMapping FunctionImportName="Proc_Get_PermissionByUserId" FunctionName="CMSModel.Store.Proc_Get_PermissionByUserId">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CMSModel.Proc_Get_PermissionByUserId_Result">
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="ModuleId" ColumnName="ModuleId" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="AccessPath" ColumnName="AccessPath" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="TimeUpdated" ColumnName="TimeUpdated" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="Contents">
+      <EntityTypeMapping TypeName="CMSModel.Content">
+        <MappingFragment StoreEntitySet="Content">
+          <ScalarProperty Name="Lang" ColumnName="Lang" />
+          <ScalarProperty Name="FileUpload" ColumnName="FileUpload" />
+          <ScalarProperty Name="DisplayOrder" ColumnName="DisplayOrder" />
+          <ScalarProperty Name="Data" ColumnName="Data" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="ParentId" ColumnName="ParentId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Projects">
+      <EntityTypeMapping TypeName="CMSModel.Project">
+        <MappingFragment StoreEntitySet="Project">
+          <ScalarProperty Name="ProjectCode" ColumnName="ProjectCode" />
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="ProjectId" ColumnName="ProjectId" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="ProjectName" ColumnName="ProjectName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PermissionProjects">
+      <EntityTypeMapping TypeName="CMSModel.PermissionProject">
+        <MappingFragment StoreEntitySet="PermissionProject">
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="RoleId" ColumnName="RoleId" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="ProjectId" ColumnName="ProjectId" />
+          <ScalarProperty Name="PermissionProjectId" ColumnName="PermissionProjectId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="Proc_Get_GroupProject" FunctionName="CMSModel.Store.Proc_Get_GroupProject">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CMSModel.Proc_Get_GroupProject_Result">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="Total" ColumnName="Total" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="DetailProjects">
+      <EntityTypeMapping TypeName="CMSModel.DetailProject">
+        <MappingFragment StoreEntitySet="DetailProject">
+          <ScalarProperty Name="ProjectId" ColumnName="ProjectId" />
+          <ScalarProperty Name="DetailProjectUrl" ColumnName="DetailProjectUrl" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="DetailProjectName" ColumnName="DetailProjectName" />
+          <ScalarProperty Name="DetailProjectId" ColumnName="DetailProjectId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CheckListDocTypes">
+      <EntityTypeMapping TypeName="CMSModel.CheckListDocType">
+        <MappingFragment StoreEntitySet="CheckListDocType">
+          <ScalarProperty Name="CheckListDocName" ColumnName="CheckListDocName" />
+          <ScalarProperty Name="CheckListDocTypeId" ColumnName="CheckListDocTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CheckListProjects">
+      <EntityTypeMapping TypeName="CMSModel.CheckListProject">
+        <MappingFragment StoreEntitySet="CheckListProject">
+          <ScalarProperty Name="CheckListNote" ColumnName="CheckListNote" />
+          <ScalarProperty Name="CheckListType" ColumnName="CheckListType" />
+          <ScalarProperty Name="CheckListDocType" ColumnName="CheckListDocType" />
+          <ScalarProperty Name="CheckListSigner" ColumnName="CheckListSigner" />
+          <ScalarProperty Name="CheckListLevel" ColumnName="CheckListLevel" />
+          <ScalarProperty Name="CheckListCode" ColumnName="CheckListCode" />
+          <ScalarProperty Name="SubDetailProjectId" ColumnName="SubDetailProjectId" />
+          <ScalarProperty Name="CheckListProjectUrl" ColumnName="CheckListProjectUrl" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="CheckListProjectName" ColumnName="CheckListProjectName" />
+          <ScalarProperty Name="CheckListProjectId" ColumnName="CheckListProjectId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CheckListTypes">
+      <EntityTypeMapping TypeName="CMSModel.CheckListType">
+        <MappingFragment StoreEntitySet="CheckListType">
+          <ScalarProperty Name="CheckListName" ColumnName="CheckListName" />
+          <ScalarProperty Name="CheckListTypeId" ColumnName="CheckListTypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SubDetailProjects">
+      <EntityTypeMapping TypeName="CMSModel.SubDetailProject">
+        <MappingFragment StoreEntitySet="SubDetailProject">
+          <ScalarProperty Name="DetailProjectId" ColumnName="DetailProjectId" />
+          <ScalarProperty Name="SubDetailProjectUrl" ColumnName="SubDetailProjectUrl" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="SubDetailProjectName" ColumnName="SubDetailProjectName" />
+          <ScalarProperty Name="SubDetailProjectId" ColumnName="SubDetailProjectId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <FunctionImportMapping FunctionImportName="Proc_GetList_DetailProject" FunctionName="CMSModel.Store.Proc_GetList_DetailProject">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CMSModel.Proc_GetList_DetailProject_Result">
+          <ScalarProperty Name="DetailProjectId" ColumnName="DetailProjectId" />
+          <ScalarProperty Name="DetailProjectName" ColumnName="DetailProjectName" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="DetailProjectUrl" ColumnName="DetailProjectUrl" />
+          <ScalarProperty Name="ProjectId" ColumnName="ProjectId" />
+          <ScalarProperty Name="sumchecklist" ColumnName="sumchecklist" />
+          <ScalarProperty Name="sumfile" ColumnName="sumfile" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="Proc_GetList_SubDetailProject" FunctionName="CMSModel.Store.Proc_GetList_SubDetailProject">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="CMSModel.Proc_GetList_SubDetailProject_Result">
+          <ScalarProperty Name="SubDetailProjectId" ColumnName="SubDetailProjectId" />
+          <ScalarProperty Name="SubDetailProjectName" ColumnName="SubDetailProjectName" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="SubDetailProjectUrl" ColumnName="SubDetailProjectUrl" />
+          <ScalarProperty Name="DetailProjectId" ColumnName="DetailProjectId" />
+          <ScalarProperty Name="sumfile" ColumnName="sumfile" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <EntitySetMapping Name="Docs">
+      <EntityTypeMapping TypeName="CMSModel.Doc">
+        <MappingFragment StoreEntitySet="Doc">
+          <ScalarProperty Name="DocUrl" ColumnName="DocUrl" />
+          <ScalarProperty Name="DocParentId" ColumnName="DocParentId" />
+          <ScalarProperty Name="DocCode" ColumnName="DocCode" />
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="DocId" ColumnName="DocId" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="DocName" ColumnName="DocName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Profiles">
+      <EntityTypeMapping TypeName="CMSModel.Profile">
+        <MappingFragment StoreEntitySet="Profile">
+          <ScalarProperty Name="ProfileUrl" ColumnName="ProfileUrl" />
+          <ScalarProperty Name="ProfileParentId" ColumnName="ProfileParentId" />
+          <ScalarProperty Name="ProfileCode" ColumnName="ProfileCode" />
+          <ScalarProperty Name="FeatureId" ColumnName="FeatureId" />
+          <ScalarProperty Name="ProfileId" ColumnName="ProfileId" />
+          <ScalarProperty Name="UpdatedByUser" ColumnName="UpdatedByUser" />
+          <ScalarProperty Name="TimeCreated" ColumnName="TimeCreated" />
+          <ScalarProperty Name="ProfileName" ColumnName="ProfileName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

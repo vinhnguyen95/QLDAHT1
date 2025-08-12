@@ -1,0 +1,98 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+}
+
+<div class="row">
+    <div class="col-md-8">
+        <h3 class="page-title">
+            HPHT DRILLING OPERATIONS MANUAL
+        </h3>
+    </div>
+    <div class="col-md-4">
+        <input type="text" class="form-control" id="doc-search" placeholder="Search content...">
+    </div>
+</div>
+<!-- BEGIN PAGE CONTENT-->
+<div class="row">
+
+    <div class="col-md-4 col-sm-12">
+        <!-- BEGIN PORTLET-->
+        <div id="navigation">
+            <div class="portlet light">
+                <div class="portlet-title">
+                    <div class="caption">
+                        <i class="fa fa-bars font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">Navigaion</span>
+                    </div>
+                    <div class="tools">
+                        <a href="" class="collapse" data-original-title="" title=""></a>
+                    </div>
+                    <div class="actions">
+                        <button onclick="BackMenu()" class="btn btn-circle btn-default btn-sm">
+                            <i class="fa fa-backward"></i> 
+                        </button>
+                        <button onclick="PrevMenu()" class="btn btn-circle btn-default btn-sm">
+                            <i class="fa fa-arrow-left"></i> 
+                        </button>
+                        <button onclick="NextMenu()" class="btn btn-circle btn-default btn-sm">
+                            <i class="fa fa-arrow-right"></i> 
+                        </button>
+                    </div>
+                </div>
+                <div class="portlet-body form">
+                    <input type="text" id="doctype-tree-search" value="" class="form-control" placeholder="Search navigtion...">
+                    <div class="scroller" style="height:400px" data-rail-visible="1" data-rail-color="yellow" data-handle-color="#a1b2bd">
+                        <div id="doctype-tree" class="demo plugin-demo jstree jstree-5 jstree-default">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- END PORTLET-->
+    </div>
+    <div class="col-md-8 col-sm-12">
+        <!-- BEGIN PORTLET-->
+        <div class="portlet light">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="icon-list font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">Content</span>
+                </div>
+                <div class="tools">
+                    <a href="" class="collapse" data-original-title="" title=""></a>
+                </div>
+                <div class="actions">
+                    <a class="btn btn-circle btn-icon-only btn-default fullscreen" href="javascript:;">
+                    </a>
+                </div>
+            </div>
+            <div class="portlet-body form" id="contents">
+               
+            </div>
+        </div>
+
+        <!-- END PORTLET-->
+    </div>
+</div>
+
+
+@section scripts
+ {
+    <script>
+        window.onscroll = function () { myFunction() };
+
+        var header = document.getElementById("navigation");
+        var sticky = header.offsetTop;
+
+        function myFunction() {
+            if (window.pageYOffset > sticky) {
+                header.classList.add("sticky");
+            } else {
+                header.classList.remove("sticky");
+            }
+        }
+    </script>
+    <script src="~/assets/client/js/controllers/homeEnController.js"></script>
+}

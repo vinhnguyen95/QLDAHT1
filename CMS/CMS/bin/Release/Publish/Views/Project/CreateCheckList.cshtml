@@ -1,0 +1,128 @@
+﻿@using CMS.Models.BO
+@model CMS.Models.CheckListProject
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h3 class="page-title caption-subject font-red-sunglo bold uppercase">
+            Bổ sung <small>thông tin</small>
+
+        </h3>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/Home/Index">Trang chủ</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <span href="javascript:;">Bổ sung</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm("CreateCheckList", "Project", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.SubDetailProjectId, new { htmlAttributes = new { @class = "form-control" } })
+        @Html.HiddenFor(model => model.CheckListProjectId, new { htmlAttributes = new { @class = "form-control" } })
+        <div class="form-group">
+            @Html.LabelFor(model => model.CheckListProjectName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CheckListProjectName, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CheckListProjectName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.CheckListCode, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CheckListCode, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CheckListCode, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @* <div class="form-group"> *@
+        @*     @Html.LabelFor(model => model.TimeCreated, htmlAttributes: new { @class = "control-label col-md-2" }) *@
+        @*     <div class="col-md-10"> *@
+        @*         @Html.EditorFor(model => model.TimeCreated, new { htmlAttributes = new { @class = "form-control" } }) *@
+        @*         @Html.ValidationMessageFor(model => model.TimeCreated, "", new { @class = "text-danger" }) *@
+        @*     </div> *@
+        @* </div> *@
+        @* *@
+        @* <div class="form-group"> *@
+        @*     @Html.LabelFor(model => model.UpdatedByUser, htmlAttributes: new { @class = "control-label col-md-2" }) *@
+        @*     <div class="col-md-10"> *@
+        @*         @Html.EditorFor(model => model.UpdatedByUser, new { htmlAttributes = new { @class = "form-control" } }) *@
+        @*         @Html.ValidationMessageFor(model => model.UpdatedByUser, "", new { @class = "text-danger" }) *@
+        @*     </div> *@
+        @* </div> *@
+
+    <div class="form-group">
+        @Html.LabelFor(model => model.CheckListLevel, htmlAttributes: new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.EditorFor(model => model.CheckListLevel, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.CheckListLevel, "", new { @class = "text-danger" })
+        </div>
+        @Html.LabelFor(model => model.Upload, new { @class = "control-label col-md-2" })
+        <div class="col-md-4">
+            @Html.TextBoxFor(model => model.Upload, new { @class = "form-control", @type = "file" })
+            @Html.ValidationMessageFor(model => model.Upload, "", new { @class = "text-danger" })
+        </div>
+    </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.TimeCreated, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.TimeCreated, new { htmlAttributes = new { @class = "form-control date-picker" , data_date_format = Global.JsDateFormat } })
+                @Html.ValidationMessageFor(model => model.TimeCreated, "", new { @class = "text-danger" })
+            </div>
+            @Html.LabelFor(model => model.CheckListSigner, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.EditorFor(model => model.CheckListSigner, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.CheckListSigner, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CheckListDocType, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @* @Html.DropDownList("CheckListDocType", ViewBag.CheckDocType as List<SelectListItem>, new { @class = "form-control select2me" }) *@
+                @Html.DropDownListFor(model => model.CheckListDocType, ViewBag.CheckDocType as List<SelectListItem>, new { @class = "form-control select2me" })
+                @Html.ValidationMessageFor(model => model.CheckListDocType, "", new { @class = "text-danger" })
+            </div>
+            @Html.LabelFor(model => model.CheckListType, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-4">
+                @Html.DropDownListFor(model => model.CheckListType, ViewBag.CheckType as List<SelectListItem>, new { @class = "form-control select2me" })
+                @Html.ValidationMessageFor(model => model.CheckListType, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.CheckListNote, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.CheckListNote, new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CheckListNote, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu" class="btn green" />
+                <a href="~/Project/CheckList/@Model.SubDetailProjectId" class="btn blue">Hủy bỏ</a>
+            </div>
+        </div>
+    </div>
+}

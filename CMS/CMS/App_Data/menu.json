@@ -1,0 +1,190 @@
+﻿[
+  {
+    "Name": "Trang chủ",
+    "Icon": "icon-home",
+    "Url": "/Home",
+    "AccessPath": "/Home",
+    "Child": [],
+    "ChildGroup": "Home"
+  },
+  {
+    "Name": "Hồ sơ dự án",
+    "Icon": "icon-folder",
+    "Url": "/CapQuang/Vn2/ManE/TruyenDan/GPon/CoreDiDong/CongCuPhuTro/ATTT/Khac",
+    "AccessPath": "/CapQuang/Vn2/ManE/TruyenDan/GPon/CoreDiDong/CongCuPhuTro/ATTT/Khac",
+    "Child": [
+      {
+        "Name": "Cáp quang",
+        "Icon": "",
+        "Url": "/Project/Index/50",
+        "AccessPath": "/CapQuang",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "VN2",
+        "Icon": "",
+        "Url": "/Project/Index/51",
+        "ChildGroup": "",
+        "AccessPath": "/Vn2",
+        "Child": []
+      },
+      {
+        "Name": "MAN-E",
+        "Icon": "",
+        "Url": "/Project/Index/52",
+        "ChildGroup": "",
+        "AccessPath": "/ManE",
+        "Child": []
+      },
+      {
+        "Name": "Truyền dẫn",
+        "Icon": "",
+        "Url": "/Project/Index/53",
+        "AccessPath": "/TruyenDan",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "GPON",
+        "Icon": "",
+        "Url": "/Project/Index/54",
+        "ChildGroup": "",
+        "AccessPath": "/GPon",
+        "Child": []
+      },
+      {
+        "Name": "Core di động",
+        "Icon": "",
+        "Url": "/Project/Index/55",
+        "AccessPath": "/CoreDiDong",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Công cụ phụ trợ",
+        "Icon": "",
+        "Url": "/Project/Index/56",
+        "AccessPath": "/CongCuPhuTro",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "ATTT",
+        "Icon": "",
+        "Url": "/Project/Index/58",
+        "AccessPath": "/ATTT",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Khác",
+        "Icon": "",
+        "Url": "/Project/Index/57",
+        "AccessPath": "/Khac",
+        "ChildGroup": "",
+        "Child": []
+      }
+    ],
+    "ChildGroup": "CapQuang/Vn2/ManE/TruyenDan/GPon/CoreDiDong/CongCuPhuTro/ATTT/Khac"
+  },
+  {
+    "Name": "Hồ sơ KTTC",
+    "Icon": "icon-wallet",
+    "Url": "/HoaDon/BaoCao/ThueTncn",
+    "AccessPath": "/HoaDon/BaoCao/ThueTncn",
+    "Child": [
+      {
+        "Name": "Hóa đơn",
+        "Icon": "",
+        "Url": "/Profile/Index/61",
+        "AccessPath": "/HoaDon",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Báo cáo",
+        "Icon": "",
+        "Url": "/Profile/Index/60",
+        "AccessPath": "/BaoCao",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Thuế TNCN",
+        "Icon": "",
+        "Url": "/Profile/Index/59",
+        "AccessPath": "/ThueTncn",
+        "ChildGroup": "",
+        "Child": []
+      }
+    ],
+    "ChildGroup": "HoaDon/BaoCao/ThueTncn"
+  },
+  {
+    "Name": "Tài liệu khác",
+    "Icon": "icon-speech",
+    "Url": "/DaoTaoNoiBo/VanBanPhapLy/VanBanDiDen",
+    "AccessPath": "/DaoTaoNoiBo/VanBanPhapLy/VanBanDiDen",
+    "Child": [
+      {
+        "Name": "Đào tạo nội bộ",
+        "Icon": "",
+        "Url": "/Doc/Index/62",
+        "AccessPath": "/DaoTaoNoiBo",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Văn bản pháp lý",
+        "Icon": "",
+        "Url": "/Doc/Index/63",
+        "AccessPath": "/VanBanPhapLy",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Văn bản đi đến",
+        "Icon": "",
+        "Url": "/Doc/Index/64",
+        "AccessPath": "/VanBanDiDen",
+        "ChildGroup": "",
+        "Child": []
+      }
+    ],
+    "ChildGroup": "DaoTaoNoiBo/VanBanPhapLy/VanBanDiDen"
+  },
+  {
+    "Name": "Quản trị hệ thống",
+    "Icon": "icon-settings",
+    "Url": "/Manage/AspNetRoles/Features",
+    "AccessPath": "/Manage/AspNetRoles/Features",
+    "Child": [
+      {
+        "Name": "Người dùng",
+        "Icon": "",
+        "Url": "/Manage",
+        "AccessPath": "/Manage",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Nhóm người dùng",
+        "Icon": "",
+        "Url": "/AspNetRoles",
+        "AccessPath": "/AspNetRoles",
+        "ChildGroup": "",
+        "Child": []
+      },
+      {
+        "Name": "Phân quyền theo nhóm NSD",
+        "Icon": "",
+        "Url": "/Features",
+        "AccessPath": "/Features",
+        "ChildGroup": "",
+        "Child": []
+      }
+    ],
+    "ChildGroup": "Manage/AspNetRoles/Features"
+  }
+]

@@ -1,0 +1,128 @@
+﻿@model IEnumerable<CMS.Models.AspNetUser>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+@section PagePluginStyle
+{
+    <link rel="stylesheet" type="text/css" href="~/assets/global/plugins/datatables/extensions/TableTools/css/dataTables.tableTools.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/global/plugins/datatables/extensions/ColReorder/css/dataTables.colReorder.min.css" />
+    <link rel="stylesheet" type="text/css" href="~/assets/global/plugins/datatables/extensions/Scroller/css/dataTables.scroller.min.css" />
+}
+
+@section Scripts
+{
+    <script type="text/javascript" src="~/assets/global/plugins/datatables/extensions/TableTools/js/dataTables.tableTools.min.js"></script>
+    <script type="text/javascript" src="~/assets/global/plugins/datatables/extensions/ColReorder/js/dataTables.colReorder.min.js"></script>
+    <script type="text/javascript" src="~/assets/global/plugins/datatables/extensions/Scroller/js/dataTables.scroller.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/Authentication/"></script>
+
+    <script type="text/javascript">
+    var emptyTable = '@Resources.Common.EmptyTableMessage';
+    var tableInfo = '@Resources.Common.TableInfo';
+    var tableInfoEmpty = '@Resources.Common.TableInfoEmpty';
+    var tableLengthMenu = '@Resources.Common.TableLengthMenu';
+    </script>
+}
+
+        <h3 class="page-title">@Resources.RolesAuthorization.RoleModule</h3>
+
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/">@Resources.Common.Home</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <span href="javascript:;">>@Resources.RolesAuthorization.RoleModule</span>
+                </li>
+            </ul>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+             
+                <!-- BEGIN LIST -->
+                <div class="portlet light bordered">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <i class="icon-list font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">@Resources.RolesAuthorization.RoleList</span>
+                        </div>
+                        <div class="tools">
+                            <a href="" class="collapse"></a>
+                        </div>
+                    </div>
+
+                    <div class="portlet-body form">
+                        <div class="table-toolbar">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="btn-group">
+                                        <a href='@Url.Action("Create", "AspNetRoles")' class="btn green">
+                                            Thêm nhóm người dùng <i class="fa fa-plus"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                            <div class="form-body">
+                                <div class="row">
+                                    <table id="role-list" class="table table-striped table-bordered table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>@Resources.RolesAuthorization.RoleID</th>
+                                                <th>@Resources.RolesAuthorization.RoleName</th>
+                                                <th></th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @foreach (var objUser in Model)
+                                            {
+                                                <tr class="odd gradeX">
+                                                    <td>
+                                                        @objUser.Id
+                                                    </td>
+                                                    <td>
+                                                        @objUser.UserName
+                                                    </td>
+                                                    <td>
+                                                        @*<a href="#" class="btn default btn-xs purple">
+                        <i class="fa fa-edit"></i> Edit
+                    </a>*@
+                                                        @Html.ActionLink(
+                                            "Sửa",
+                                            "Edit",
+                                            "AspNetRoles",
+                                            new { id = objUser.Id },
+                                            null) |
+                                                        @Html.ActionLink(
+                                            "Xóa",
+                                            "Delete",
+                                            "AspNetRoles",
+                                            new { id = objUser.Id },
+                                            new { onclick = "return confirm('Bạn có muốn xóa nhóm NSD? ');" })
+                                                        @*|
+
+                    @Html.ActionLink(
+                    "Thay đổi MK",
+                    "ChangePassword",
+                    "Account",
+                    new { email = objUser.Email },
+                    null)*@
+                                                    </td>
+                                                </tr>
+                                            }                         
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        
+                    </div>
+                </div>
+                <!-- END LIST -->
+            </div>
+        </div>
+

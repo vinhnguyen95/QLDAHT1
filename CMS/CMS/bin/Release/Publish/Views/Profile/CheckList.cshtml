@@ -1,0 +1,110 @@
+﻿@using CMS.Models
+@using CMS.Models.View.Projects
+@model List<CMS.Models.Profile>
+
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var info = (ProfilesViewModel)ViewBag.Info;
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/Home/Index">Trang chủ</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <i class="fa fa-folder"></i>
+                    <a href="~/Profile/Index/@info.FeatureId">@info.FeatureName</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <i class="fa fa-folder"></i>
+                    <a href="~/Profile/Detail/@info.ProfileId">@info.ProfileName</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <i class="fa fa-calendar"></i>
+                    <span href="javascript:;">@info.ChildName</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <!-- BEGIN PORTLET-->
+        <div class="portlet light bordered">
+            <div class="portlet-title">
+                <div class="caption">
+                    <i class="icon-list font-red-sunglo"></i>&nbsp;<span class="caption-subject font-red-sunglo bold uppercase">@info.ChildName</span>
+                </div>
+                @* <div class="tools"> *@
+                @*     <a href="" class="collapse" data-original-title="" title=""></a> *@
+                @*     <a href="" class="fullscreen" data-original-title="" title=""></a> *@
+                @* </div> *@
+                <div class="actions">
+                    <a href="~/Profile/CreateCheckList/@info.ChildId" class="btn btn-circle green">
+                        <i class="fa fa-plus"></i> Thêm mới
+                    </a>
+                    <a class="btn btn-circle btn-icon-only btn-default fullscreen" href="javascript:;" data-original-title="" title="">
+                    </a>
+                </div>
+            </div>
+            <div class="portlet-body form">
+                <table class="table table-striped table-bordered table-hover" id="tbl-common">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>
+                                Nội dung
+                            </th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    @for (int i = 0; i< Model.Count() ; i++)
+                    {
+                        var item = Model[i];
+                        <tr>
+                            <td>@(i + 1)</td>
+                            <td>
+                                @if (string.IsNullOrEmpty(item.ProfileUrl))
+                                {
+                                    @item.ProfileName
+                                }
+                                else
+                                {
+                                    <a href="@(item.ProfileUrl)" target="_blank"> @item.ProfileName</a>
+                                }
+
+
+                            </td>
+                            <td>
+                                @if (!string.IsNullOrEmpty(item.ProfileUrl))
+                                {
+                                    <a href="~/Profile/DownloadFile?filePath=@item.ProfileUrl" class="btn btn-xs yellow">
+                                        <i class="fa fa-download"></i> Download
+                                    </a>
+                                }
+
+                                <a href="/Profile/EditCheckList/@item.ProfileId" class="btn btn-xs green action-admin">
+                                    <i class="fa fa-edit"></i> Sửa
+                                </a>
+                                <a href="/Profile/DeleteCheckListConfirmed/@item.ProfileId" onclick="return confirm('Bạn có muốn xóa bản ghi này?')" class="btn btn-xs red action-admin">
+                                    <i class="fa fa-times"></i> Xóa
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+

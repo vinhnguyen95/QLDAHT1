@@ -1,0 +1,60 @@
+﻿@model CMS.Models.Profile
+
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="row">
+    <div class="col-md-12">
+        <h3 class="page-title caption-subject font-red-sunglo bold uppercase">
+            Bổ sung <small>thông tin</small>
+
+        </h3>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+        <div class="page-bar">
+            <ul class="page-breadcrumb">
+                <li>
+                    <i class="fa fa-home"></i>
+                    <a href="~/Home/Index">Trang chủ</a>
+                    <i class="fa fa-angle-right"></i>
+                </li>
+                <li>
+                    <span href="javascript:;">Bổ sung</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+
+        <div class="form-group">
+            <label class="control-label col-md-2" for="ProfileName">Tháng</label>
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.ProfileName, new { htmlAttributes = new { @class = "form-control date-picker-month" } })
+                @Html.ValidationMessageFor(model => model.ProfileName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        @Html.HiddenFor(model => model.ProfileId)
+        @Html.HiddenFor(model => model.ProfileParentId)
+        @* @Html.HiddenFor(model => model.FeatureId) *@
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Lưu" class="btn btn-default" />
+                <a href="~/Profile/Detail/@Model.ProfileParentId" class="btn blue">Hủy bỏ</a>
+            </div>
+        </div>
+    </div>
+}
+
